@@ -66,18 +66,6 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => _showShomeHostDialog(context, ref, settings),
           ),
 
-          // ─── Облачный MQTT ───
-          _buildCard(
-            context: context,
-            icon: Icons.cloud_queue,
-            color: Colors.purple,
-            title: 'MQTT (облачный)',
-            subtitle: settings.cloudMqttHost.isEmpty
-                ? 'Не настроено'
-                : '${settings.cloudMqttHost}:${settings.cloudMqttPort}',
-            onTap: () => _showCloudMqttDialog(context, ref, settings),
-          ),
-
           // ─── Интервал ───
           _buildCard(
             context: context,
@@ -245,77 +233,6 @@ class SettingsScreen extends ConsumerWidget {
             onPressed: () {
               ref.read(geoSettingsProvider.notifier).update(
                 settings.copyWith(shomeHost: ctrl.text.trim()),
-              );
-              Navigator.pop(ctx);
-            },
-            child: const Text('Сохранить'),
-          ),
-        ],
-      ),
-    );
-  }
-
-
-  void _showCloudMqttDialog(
-      BuildContext context, WidgetRef ref, GeoSettings settings) {
-    final hostCtrl = TextEditingController(text: settings.cloudMqttHost);
-    final portCtrl =
-    TextEditingController(text: settings.cloudMqttPort.toString());
-    final userCtrl = TextEditingController(text: settings.cloudMqttUser);
-    final passCtrl = TextEditingController(text: settings.cloudMqttPassword);
-
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Облачный MQTT'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: hostCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Host',
-                  hintText: 'xxx.hivemq.cloud',
-                ),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: portCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Port',
-                  hintText: '8883',
-                ),
-                keyboardType: TextInputType.number,
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: userCtrl,
-                decoration: const InputDecoration(labelText: 'Username'),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: passCtrl,
-                decoration: const InputDecoration(labelText: 'Password'),
-                obscureText: true,
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Отмена'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              ref.read(geoSettingsProvider.notifier).update(
-                settings.copyWith(
-                  cloudMqttHost: hostCtrl.text.trim(),
-                  cloudMqttPort: int.tryParse(portCtrl.text) ?? 8883,
-                  cloudMqttUser: userCtrl.text.trim(),
-                  cloudMqttPassword: passCtrl.text,
-                ),
               );
               Navigator.pop(ctx);
             },

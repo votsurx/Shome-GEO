@@ -17,16 +17,12 @@ class GeoSettingsNotifier extends Notifier<GeoSettings> {
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     state = GeoSettings(
-      shomeHost: prefs.getString('shome_host') ?? '192.168.1.100',
+      shomeHost: prefs.getString('shome_host') ?? '172.50.0.100',
       phoneId: prefs.getString('phone_id') ?? '',
       phoneName: prefs.getString('phone_name') ?? '',
-      cloudMqttHost: prefs.getString('cloud_mqtt_host') ?? '',
-      cloudMqttPort: prefs.getInt('cloud_mqtt_port') ?? 8883,
-      cloudMqttUser: prefs.getString('cloud_mqtt_user') ?? '',
-      cloudMqttPassword: prefs.getString('cloud_mqtt_password') ?? '',
       mailruLogin: prefs.getString('mailru_login') ?? '',
       mailruPassword: prefs.getString('mailru_password') ?? '',
-      updateIntervalSec: prefs.getInt('update_interval') ?? 30,
+      updateIntervalSec: prefs.getInt('update_interval') ?? 60,
       enabled: prefs.getBool('enabled') ?? false,
     );
   }
@@ -37,10 +33,6 @@ class GeoSettingsNotifier extends Notifier<GeoSettings> {
     await prefs.setString('shome_host', settings.shomeHost);
     await prefs.setString('phone_id', settings.phoneId);
     await prefs.setString('phone_name', settings.phoneName);
-    await prefs.setString('cloud_mqtt_host', settings.cloudMqttHost);
-    await prefs.setInt('cloud_mqtt_port', settings.cloudMqttPort);
-    await prefs.setString('cloud_mqtt_user', settings.cloudMqttUser);
-    await prefs.setString('cloud_mqtt_password', settings.cloudMqttPassword);
     await prefs.setString('mailru_login', settings.mailruLogin);
     await prefs.setString('mailru_password', settings.mailruPassword);
     await prefs.setInt('update_interval', settings.updateIntervalSec);

@@ -1,0 +1,3307 @@
+PROJECT DUMP: C:\shome_geo
+FILES: 143
+
+===== FILE MANIFEST =====
+.flutter-plugins-dependencies	14362 bytes
+.gitignore	806 bytes
+.metadata	1556 bytes
+analysis_options.yaml	1448 bytes
+android\.gitignore	267 bytes
+android\app\build.gradle.kts	1446 bytes
+android\app\src\debug\AndroidManifest.xml	385 bytes
+android\app\src\main\AndroidManifest.xml	2389 bytes
+android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegistrant.java	3433 bytes
+android\app\src\main\kotlin\com\architectco\shome_geo\MainActivity.kt	132 bytes
+android\app\src\main\res\drawable-v21\launch_background.xml	450 bytes
+android\app\src\main\res\drawable\launch_background.xml	446 bytes
+android\app\src\main\res\mipmap-hdpi\ic_launcher.png	544 bytes
+android\app\src\main\res\mipmap-mdpi\ic_launcher.png	442 bytes
+android\app\src\main\res\mipmap-xhdpi\ic_launcher.png	721 bytes
+android\app\src\main\res\mipmap-xxhdpi\ic_launcher.png	1031 bytes
+android\app\src\main\res\mipmap-xxxhdpi\ic_launcher.png	1443 bytes
+android\app\src\main\res\values-night\styles.xml	1013 bytes
+android\app\src\main\res\values\styles.xml	1014 bytes
+android\app\src\profile\AndroidManifest.xml	385 bytes
+android\build.gradle.kts	561 bytes
+android\gradle.properties	306 bytes
+android\gradle\wrapper\gradle-wrapper.jar	53636 bytes
+android\gradle\wrapper\gradle-wrapper.properties	207 bytes
+android\gradlew	4971 bytes
+android\gradlew.bat	2404 bytes
+android\settings.gradle.kts	797 bytes
+android\shome_geo_android.iml	1630 bytes
+ios\.gitignore	603 bytes
+ios\Flutter\AppFrameworkInfo.plist	744 bytes
+ios\Flutter\Debug.xcconfig	31 bytes
+ios\Flutter\ephemeral\flutter_lldb_helper.py	1276 bytes
+ios\Flutter\ephemeral\flutter_lldbinit	108 bytes
+ios\Flutter\ephemeral\flutter_native_integration.env	424 bytes
+ios\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Package.swift	596 bytes
+ios\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Sources\FlutterGeneratedPluginSwiftPackage\FlutterGeneratedPluginSwiftPackage.swift	38 bytes
+ios\Flutter\flutter_export_environment.sh	613 bytes
+ios\Flutter\Generated.xcconfig	574 bytes
+ios\Flutter\Release.xcconfig	31 bytes
+ios\Runner.xcodeproj\project.pbxproj	26276 bytes
+ios\Runner.xcodeproj\project.xcworkspace\contents.xcworkspacedata	142 bytes
+ios\Runner.xcodeproj\project.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist	246 bytes
+ios\Runner.xcodeproj\project.xcworkspace\xcshareddata\WorkspaceSettings.xcsettings	234 bytes
+ios\Runner.xcodeproj\xcshareddata\xcschemes\Runner.xcscheme	4836 bytes
+ios\Runner.xcworkspace\contents.xcworkspacedata	159 bytes
+ios\Runner.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist	246 bytes
+ios\Runner.xcworkspace\xcshareddata\WorkspaceSettings.xcsettings	234 bytes
+ios\Runner\AppDelegate.swift	555 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Contents.json	2641 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-1024x1024@1x.png	10932 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-20x20@1x.png	295 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-20x20@2x.png	406 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-20x20@3x.png	450 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-29x29@1x.png	282 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-29x29@2x.png	462 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-29x29@3x.png	704 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-40x40@1x.png	406 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-40x40@2x.png	586 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-40x40@3x.png	862 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-60x60@2x.png	862 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-60x60@3x.png	1674 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-76x76@1x.png	762 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-76x76@2x.png	1226 bytes
+ios\Runner\Assets.xcassets\AppIcon.appiconset\Icon-App-83.5x83.5@2x.png	1418 bytes
+ios\Runner\Assets.xcassets\LaunchImage.imageset\Contents.json	414 bytes
+ios\Runner\Assets.xcassets\LaunchImage.imageset\LaunchImage.png	68 bytes
+ios\Runner\Assets.xcassets\LaunchImage.imageset\LaunchImage@2x.png	68 bytes
+ios\Runner\Assets.xcassets\LaunchImage.imageset\LaunchImage@3x.png	68 bytes
+ios\Runner\Assets.xcassets\LaunchImage.imageset\README.md	340 bytes
+ios\Runner\Base.lproj\LaunchScreen.storyboard	2414 bytes
+ios\Runner\Base.lproj\Main.storyboard	1631 bytes
+ios\Runner\GeneratedPluginRegistrant.h	378 bytes
+ios\Runner\GeneratedPluginRegistrant.m	2694 bytes
+ios\Runner\Info.plist	2286 bytes
+ios\Runner\Runner-Bridging-Header.h	39 bytes
+ios\Runner\SceneDelegate.swift	82 bytes
+ios\RunnerTests\RunnerTests.swift	297 bytes
+lib\application\models\geo_settings.dart	1841 bytes
+lib\application\state\geo_settings_provider.dart	2116 bytes
+lib\data\services\foreground_service.dart	7378 bytes
+lib\data\services\heartbeat_client.dart	2167 bytes
+lib\data\services\location_service.dart	2284 bytes
+lib\data\services\mailru_service.dart	4165 bytes
+lib\data\services\mqtt_service.dart	2520 bytes
+lib\data\services\presence_service.dart	1494 bytes
+lib\main.dart	1484 bytes
+lib\presentation\screens\home_screen.dart	10001 bytes
+lib\presentation\screens\settings_screen.dart	13775 bytes
+LICENSE.txt	918 bytes
+linux\.gitignore	19 bytes
+linux\CMakeLists.txt	4889 bytes
+linux\flutter\CMakeLists.txt	2903 bytes
+linux\flutter\generated_plugin_registrant.cc	510 bytes
+linux\flutter\generated_plugin_registrant.h	303 bytes
+linux\flutter\generated_plugins.cmake	776 bytes
+linux\runner\CMakeLists.txt	1000 bytes
+linux\runner\main.cc	186 bytes
+linux\runner\my_application.cc	5605 bytes
+linux\runner\my_application.h	472 bytes
+macos\.gitignore	96 bytes
+macos\Flutter\ephemeral\flutter_export_environment.sh	577 bytes
+macos\Flutter\ephemeral\flutter_native_integration.env	397 bytes
+macos\Flutter\ephemeral\Flutter-Generated.xcconfig	469 bytes
+macos\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Package.swift	599 bytes
+macos\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Sources\FlutterGeneratedPluginSwiftPackage\FlutterGeneratedPluginSwiftPackage.swift	38 bytes
+macos\Flutter\Flutter-Debug.xcconfig	49 bytes
+macos\Flutter\Flutter-Release.xcconfig	49 bytes
+macos\Flutter\GeneratedPluginRegistrant.swift	1025 bytes
+macos\Runner.xcodeproj\project.pbxproj	28608 bytes
+macos\Runner.xcodeproj\project.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist	246 bytes
+macos\Runner.xcodeproj\xcshareddata\xcschemes\Runner.xcscheme	4692 bytes
+macos\Runner.xcworkspace\contents.xcworkspacedata	159 bytes
+macos\Runner.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist	246 bytes
+macos\Runner\AppDelegate.swift	324 bytes
+macos\Runner\Assets.xcassets\AppIcon.appiconset\app_icon_1024.png	102994 bytes
+macos\Runner\Assets.xcassets\AppIcon.appiconset\app_icon_128.png	5680 bytes
+macos\Runner\Assets.xcassets\AppIcon.appiconset\app_icon_16.png	520 bytes
+macos\Runner\Assets.xcassets\AppIcon.appiconset\app_icon_256.png	14142 bytes
+macos\Runner\Assets.xcassets\AppIcon.appiconset\app_icon_32.png	1066 bytes
+macos\Runner\Assets.xcassets\AppIcon.appiconset\app_icon_512.png	36406 bytes
+macos\Runner\Assets.xcassets\AppIcon.appiconset\app_icon_64.png	2218 bytes
+macos\Runner\Assets.xcassets\AppIcon.appiconset\Contents.json	1359 bytes
+macos\Runner\Base.lproj\MainMenu.xib	24072 bytes
+macos\Runner\Configs\AppInfo.xcconfig	626 bytes
+macos\Runner\Configs\Debug.xcconfig	79 bytes
+macos\Runner\Configs\Release.xcconfig	81 bytes
+macos\Runner\Configs\Warnings.xcconfig	593 bytes
+macos\Runner\DebugProfile.entitlements	360 bytes
+macos\Runner\Info.plist	1092 bytes
+macos\Runner\MainFlutterWindow.swift	403 bytes
+macos\Runner\Release.entitlements	248 bytes
+macos\RunnerTests\RunnerTests.swift	302 bytes
+pubspec.lock	26312 bytes
+pubspec.yaml	730 bytes
+README.md	553 bytes
+shome_geo.iml	7050 bytes
+web\favicon.png	917 bytes
+web\icons\Icon-192.png	5292 bytes
+web\icons\Icon-512.png	8252 bytes
+web\icons\Icon-maskable-192.png	5594 bytes
+web\icons\Icon-maskable-512.png	20998 bytes
+web\index.html	1569 bytes
+web\manifest.json	949 bytes
+
+===== TEXT FILE CONTENTS =====
+
+===== BEGIN: analysis_options.yaml =====
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+#
+# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
+# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
+# invoked from the command line by running `flutter analyze`.
+
+# The following line activates a set of recommended lints for Flutter apps,
+# packages, and plugins designed to encourage good coding practices.
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  # The lint rules applied to this project can be customized in the
+  # section below to disable rules from the `package:flutter_lints/flutter.yaml`
+  # included above or to enable additional rules. A list of all available lints
+  # and their documentation is published at https://dart.dev/lints.
+  #
+  # Instead of disabling a lint rule for the entire project in the
+  # section below, it can also be suppressed for a single line of code
+  # or a specific dart file by using the `// ignore: name_of_lint` and
+  # `// ignore_for_file: name_of_lint` syntax on the line or in the file
+  # producing the lint.
+  rules:
+    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
+    # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options
+
+===== END: analysis_options.yaml =====
+
+===== BEGIN: android\app\build.gradle.kts =====
+plugins {
+    id("com.android.application")
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id("dev.flutter.flutter-gradle-plugin")
+}
+
+android {
+    namespace = "com.architectco.shome_geo"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = "com.architectco.shome_geo"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+===== END: android\app\build.gradle.kts =====
+
+===== BEGIN: android\app\src\debug\AndroidManifest.xml =====
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The INTERNET permission is required for development. Specifically,
+         the Flutter tool needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>
+
+===== END: android\app\src\debug\AndroidManifest.xml =====
+
+===== BEGIN: android\app\src\main\AndroidManifest.xml =====
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:label="shome_geo"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+
+        <service
+            android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
+            android:foregroundServiceType="location"
+            android:exported="false"
+            android:stopWithTask="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme"
+                />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>
+===== END: android\app\src\main\AndroidManifest.xml =====
+
+===== BEGIN: android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegistrant.java =====
+package io.flutter.plugins;
+
+import androidx.annotation.Keep;
+import androidx.annotation.NonNull;
+import io.flutter.Log;
+
+import io.flutter.embedding.engine.FlutterEngine;
+
+/**
+ * Generated file. Do not edit.
+ * This file is generated by the Flutter tool based on the
+ * plugins that support the Android platform.
+ */
+@Keep
+public final class GeneratedPluginRegistrant {
+  private static final String TAG = "GeneratedPluginRegistrant";
+  public static void registerWith(@NonNull FlutterEngine flutterEngine) {
+    try {
+      flutterEngine.getPlugins().add(new dev.fluttercommunity.plus.battery.BatteryPlusPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin battery_plus, dev.fluttercommunity.plus.battery.BatteryPlusPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new dev.fluttercommunity.plus.connectivity.ConnectivityPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin connectivity_plus, dev.fluttercommunity.plus.connectivity.ConnectivityPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new dev.fluttercommunity.plus.device_info.DeviceInfoPlusPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin device_info_plus, dev.fluttercommunity.plus.device_info.DeviceInfoPlusPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new com.pravera.flutter_foreground_task.FlutterForegroundTaskPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin flutter_foreground_task, com.pravera.flutter_foreground_task.FlutterForegroundTaskPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new com.it_nomads.fluttersecurestorage.FlutterSecureStoragePlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin flutter_secure_storage, com.it_nomads.fluttersecurestorage.FlutterSecureStoragePlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new com.baseflow.geolocator.GeolocatorPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin geolocator_android, com.baseflow.geolocator.GeolocatorPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new com.github.dart_lang.jni.JniPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin jni, com.github.dart_lang.jni.JniPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new com.github.dart_lang.jni_flutter.JniFlutterPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin jni_flutter, com.github.dart_lang.jni_flutter.JniFlutterPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new dev.fluttercommunity.plus.packageinfo.PackageInfoPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin package_info_plus, dev.fluttercommunity.plus.packageinfo.PackageInfoPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new com.baseflow.permissionhandler.PermissionHandlerPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin permission_handler_android, com.baseflow.permissionhandler.PermissionHandlerPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin shared_preferences_android, io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin", e);
+    }
+  }
+}
+
+===== END: android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegistrant.java =====
+
+===== BEGIN: android\app\src\main\kotlin\com\architectco\shome_geo\MainActivity.kt =====
+package com.architectco.shome_geo
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
+
+===== END: android\app\src\main\kotlin\com\architectco\shome_geo\MainActivity.kt =====
+
+===== BEGIN: android\app\src\main\res\drawable-v21\launch_background.xml =====
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modify this file to customize your launch splash screen -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="?android:colorBackground" />
+
+    <!-- You can insert your own image assets here -->
+    <!-- <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@mipmap/launch_image" />
+    </item> -->
+</layer-list>
+
+===== END: android\app\src\main\res\drawable-v21\launch_background.xml =====
+
+===== BEGIN: android\app\src\main\res\drawable\launch_background.xml =====
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modify this file to customize your launch splash screen -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/white" />
+
+    <!-- You can insert your own image assets here -->
+    <!-- <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@mipmap/launch_image" />
+    </item> -->
+</layer-list>
+
+===== END: android\app\src\main\res\drawable\launch_background.xml =====
+
+===== BEGIN: android\app\src\main\res\values-night\styles.xml =====
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme applied to the Android Window while the process is starting when the OS's Dark Mode setting is on -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <!-- Show a splash screen on the activity. Automatically removed when
+             the Flutter engine draws its first frame -->
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <!-- Theme applied to the Android Window as soon as the process has started.
+         This theme determines the color of the Android Window while your
+         Flutter UI initializes, as well as behind your Flutter UI while its
+         running.
+
+         This Theme is only used starting with V2 of Flutter's Android embedding. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>
+
+===== END: android\app\src\main\res\values-night\styles.xml =====
+
+===== BEGIN: android\app\src\main\res\values\styles.xml =====
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme applied to the Android Window while the process is starting when the OS's Dark Mode setting is off -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <!-- Show a splash screen on the activity. Automatically removed when
+             the Flutter engine draws its first frame -->
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <!-- Theme applied to the Android Window as soon as the process has started.
+         This theme determines the color of the Android Window while your
+         Flutter UI initializes, as well as behind your Flutter UI while its
+         running.
+
+         This Theme is only used starting with V2 of Flutter's Android embedding. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>
+
+===== END: android\app\src\main\res\values\styles.xml =====
+
+===== BEGIN: android\app\src\profile\AndroidManifest.xml =====
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The INTERNET permission is required for development. Specifically,
+         the Flutter tool needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>
+
+===== END: android\app\src\profile\AndroidManifest.xml =====
+
+===== BEGIN: android\build.gradle.kts =====
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+val newBuildDir: Directory =
+    rootProject.layout.buildDirectory
+        .dir("../../build")
+        .get()
+rootProject.layout.buildDirectory.value(newBuildDir)
+
+subprojects {
+    val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
+    project.layout.buildDirectory.value(newSubprojectBuildDir)
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register<Delete>("clean") {
+    delete(rootProject.layout.buildDirectory)
+}
+
+===== END: android\build.gradle.kts =====
+
+===== BEGIN: android\gradle.properties =====
+org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=4G -XX:ReservedCodeCacheSize=512m -XX:+HeapDumpOnOutOfMemoryError
+android.useAndroidX=true
+# This newDsl flag was added by the Flutter template
+android.newDsl=false
+# This builtInKotlin flag was added by the Flutter template
+android.builtInKotlin=false
+
+===== END: android\gradle.properties =====
+
+===== BEGIN: android\gradle\wrapper\gradle-wrapper.properties =====
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.1.0-all.zip
+
+===== END: android\gradle\wrapper\gradle-wrapper.properties =====
+
+===== BEGIN: android\gradlew.bat =====
+@if "%DEBUG%" == "" @echo off
+@rem ##########################################################################
+@rem
+@rem  Gradle startup script for Windows
+@rem
+@rem ##########################################################################
+
+@rem Set local scope for the variables with windows NT shell
+if "%OS%"=="Windows_NT" setlocal
+
+@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+set DEFAULT_JVM_OPTS=
+
+set DIRNAME=%~dp0
+if "%DIRNAME%" == "" set DIRNAME=.
+set APP_BASE_NAME=%~n0
+set APP_HOME=%DIRNAME%
+
+@rem Find java.exe
+if defined JAVA_HOME goto findJavaFromJavaHome
+
+set JAVA_EXE=java.exe
+%JAVA_EXE% -version >NUL 2>&1
+if "%ERRORLEVEL%" == "0" goto init
+
+echo.
+echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+echo.
+echo Please set the JAVA_HOME variable in your environment to match the
+echo location of your Java installation.
+
+goto fail
+
+:findJavaFromJavaHome
+set JAVA_HOME=%JAVA_HOME:"=%
+set JAVA_EXE=%JAVA_HOME%/bin/java.exe
+
+if exist "%JAVA_EXE%" goto init
+
+echo.
+echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME%
+echo.
+echo Please set the JAVA_HOME variable in your environment to match the
+echo location of your Java installation.
+
+goto fail
+
+:init
+@rem Get command-line arguments, handling Windowz variants
+
+if not "%OS%" == "Windows_NT" goto win9xME_args
+if "%@eval[2+2]" == "4" goto 4NT_args
+
+:win9xME_args
+@rem Slurp the command line arguments.
+set CMD_LINE_ARGS=
+set _SKIP=2
+
+:win9xME_args_slurp
+if "x%~1" == "x" goto execute
+
+set CMD_LINE_ARGS=%*
+goto execute
+
+:4NT_args
+@rem Get arguments from the 4NT Shell from JP Software
+set CMD_LINE_ARGS=%$
+
+:execute
+@rem Setup the command line
+
+set CLASSPATH=%APP_HOME%\gradle\wrapper\gradle-wrapper.jar
+
+@rem Execute Gradle
+"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" org.gradle.wrapper.GradleWrapperMain %CMD_LINE_ARGS%
+
+:end
+@rem End local scope for the variables with windows NT shell
+if "%ERRORLEVEL%"=="0" goto mainEnd
+
+:fail
+rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
+rem the _cmd.exe /c_ return code!
+if  not "" == "%GRADLE_EXIT_CONSOLE%" exit 1
+exit /b 1
+
+:mainEnd
+if "%OS%"=="Windows_NT" endlocal
+
+:omega
+
+===== END: android\gradlew.bat =====
+
+===== BEGIN: android\settings.gradle.kts =====
+pluginManagement {
+    val flutterSdkPath =
+        run {
+            val properties = java.util.Properties()
+            file("local.properties").inputStream().use { properties.load(it) }
+            val flutterSdkPath = properties.getProperty("flutter.sdk")
+            require(flutterSdkPath != null) { "flutter.sdk not set in local.properties" }
+            flutterSdkPath
+        }
+
+    includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id("dev.flutter.flutter-plugin-loader") version "1.0.0"
+    id("com.android.application") version "9.0.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.3.20" apply false
+}
+
+include(":app")
+
+===== END: android\settings.gradle.kts =====
+
+===== BEGIN: ios\Flutter\AppFrameworkInfo.plist =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleExecutable</key>
+  <string>App</string>
+  <key>CFBundleIdentifier</key>
+  <string>io.flutter.flutter.app</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>App</string>
+  <key>CFBundlePackageType</key>
+  <string>FMWK</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0</string>
+  <key>CFBundleSignature</key>
+  <string>????</string>
+  <key>CFBundleVersion</key>
+  <string>1.0</string>
+</dict>
+</plist>
+
+===== END: ios\Flutter\AppFrameworkInfo.plist =====
+
+===== BEGIN: ios\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Package.swift =====
+// swift-tools-version: 5.9
+// The swift-tools-version declares the minimum version of Swift required to build this package.
+//
+// Generated file. Do not edit.
+//
+
+import PackageDescription
+
+let package = Package(
+    name: "FlutterGeneratedPluginSwiftPackage",
+    platforms: [
+        .iOS("13.0")
+    ],
+    products: [
+        .library(name: "FlutterGeneratedPluginSwiftPackage", type: .static, targets: ["FlutterGeneratedPluginSwiftPackage"])
+    ],
+    dependencies: [
+        
+    ],
+    targets: [
+        .target(
+            name: "FlutterGeneratedPluginSwiftPackage"
+        )
+    ]
+)
+
+===== END: ios\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Package.swift =====
+
+===== BEGIN: ios\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Sources\FlutterGeneratedPluginSwiftPackage\FlutterGeneratedPluginSwiftPackage.swift =====
+//
+// Generated file. Do not edit.
+//
+
+===== END: ios\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Sources\FlutterGeneratedPluginSwiftPackage\FlutterGeneratedPluginSwiftPackage.swift =====
+
+===== BEGIN: ios\Flutter\flutter_export_environment.sh =====
+#!/bin/sh
+# This is a generated file; do not edit or check into version control.
+export "FLUTTER_ROOT=C:\flutter"
+export "FLUTTER_APPLICATION_PATH=C:\shome_geo"
+export "FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=C:\shome_geo\ios\Flutter\ephemeral\Packages\.packages\FlutterFramework"
+export "COCOAPODS_PARALLEL_CODE_SIGN=true"
+export "FLUTTER_TARGET=lib\main.dart"
+export "FLUTTER_BUILD_DIR=build"
+export "FLUTTER_BUILD_NAME=1.0.0"
+export "FLUTTER_BUILD_NUMBER=1"
+export "DART_OBFUSCATION=false"
+export "TRACK_WIDGET_CREATION=true"
+export "TREE_SHAKE_ICONS=false"
+export "PACKAGE_CONFIG=.dart_tool/package_config.json"
+
+===== END: ios\Flutter\flutter_export_environment.sh =====
+
+===== BEGIN: ios\Runner.xcodeproj\project.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>IDEDidComputeMac32BitWarning</key>
+	<true/>
+</dict>
+</plist>
+
+===== END: ios\Runner.xcodeproj\project.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist =====
+
+===== BEGIN: ios\Runner.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>IDEDidComputeMac32BitWarning</key>
+	<true/>
+</dict>
+</plist>
+
+===== END: ios\Runner.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist =====
+
+===== BEGIN: ios\Runner\AppDelegate.swift =====
+import Flutter
+import UIKit
+
+@main
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  override func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+  ) -> Bool {
+    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+  }
+}
+
+===== END: ios\Runner\AppDelegate.swift =====
+
+===== BEGIN: ios\Runner\Assets.xcassets\AppIcon.appiconset\Contents.json =====
+{
+  "images" : [
+    {
+      "size" : "20x20",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-20x20@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "20x20",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-20x20@3x.png",
+      "scale" : "3x"
+    },
+    {
+      "size" : "29x29",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-29x29@1x.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "29x29",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-29x29@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "29x29",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-29x29@3x.png",
+      "scale" : "3x"
+    },
+    {
+      "size" : "40x40",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-40x40@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "40x40",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-40x40@3x.png",
+      "scale" : "3x"
+    },
+    {
+      "size" : "60x60",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-60x60@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "60x60",
+      "idiom" : "iphone",
+      "filename" : "Icon-App-60x60@3x.png",
+      "scale" : "3x"
+    },
+    {
+      "size" : "20x20",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-20x20@1x.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "20x20",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-20x20@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "29x29",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-29x29@1x.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "29x29",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-29x29@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "40x40",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-40x40@1x.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "40x40",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-40x40@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "76x76",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-76x76@1x.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "76x76",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-76x76@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "83.5x83.5",
+      "idiom" : "ipad",
+      "filename" : "Icon-App-83.5x83.5@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "1024x1024",
+      "idiom" : "ios-marketing",
+      "filename" : "Icon-App-1024x1024@1x.png",
+      "scale" : "1x"
+    }
+  ],
+  "info" : {
+    "version" : 1,
+    "author" : "xcode"
+  }
+}
+
+===== END: ios\Runner\Assets.xcassets\AppIcon.appiconset\Contents.json =====
+
+===== BEGIN: ios\Runner\Assets.xcassets\LaunchImage.imageset\Contents.json =====
+{
+  "images" : [
+    {
+      "idiom" : "universal",
+      "filename" : "LaunchImage.png",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "filename" : "LaunchImage@2x.png",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "filename" : "LaunchImage@3x.png",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "version" : 1,
+    "author" : "xcode"
+  }
+}
+
+===== END: ios\Runner\Assets.xcassets\LaunchImage.imageset\Contents.json =====
+
+===== BEGIN: ios\Runner\Assets.xcassets\LaunchImage.imageset\README.md =====
+# Launch Screen Assets
+
+You can customize the launch screen with your own desired assets by replacing the image files in this directory.
+
+You can also do it by opening your Flutter project's Xcode project with `open ios/Runner.xcworkspace`, selecting `Runner/Assets.xcassets` in the Project Navigator and dropping in the desired images.
+===== END: ios\Runner\Assets.xcassets\LaunchImage.imageset\README.md =====
+
+===== BEGIN: ios\Runner\Info.plist =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Shome Geo</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>shome_geo</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>
+
+===== END: ios\Runner\Info.plist =====
+
+===== BEGIN: ios\Runner\SceneDelegate.swift =====
+import Flutter
+import UIKit
+
+class SceneDelegate: FlutterSceneDelegate {
+
+}
+
+===== END: ios\Runner\SceneDelegate.swift =====
+
+===== BEGIN: ios\RunnerTests\RunnerTests.swift =====
+import Flutter
+import UIKit
+import XCTest
+
+class RunnerTests: XCTestCase {
+
+  func testExample() {
+    // If you add code to the Runner application, consider adding tests here.
+    // See https://developer.apple.com/documentation/xctest for more information about using XCTest.
+  }
+
+}
+
+===== END: ios\RunnerTests\RunnerTests.swift =====
+
+===== BEGIN: lib\application\models\geo_settings.dart =====
+class GeoSettings {
+  final String shomeHost;
+  final String phoneId;
+  final String phoneName;
+  final String homeSsid;
+  final String cloudMqttHost;
+  final int cloudMqttPort;
+  final String cloudMqttUser;
+  final String cloudMqttPassword;
+  final String mailruLogin;
+  final String mailruPassword;
+  final int updateIntervalSec;
+  final bool enabled;
+
+  GeoSettings({
+    this.shomeHost = '192.168.1.100',
+    this.phoneId = '',
+    this.phoneName = '',
+    this.homeSsid = '',
+    this.cloudMqttHost = '',
+    this.cloudMqttPort = 8883,
+    this.cloudMqttUser = '',
+    this.cloudMqttPassword = '',
+    this.mailruLogin = '',
+    this.mailruPassword = '',
+    this.updateIntervalSec = 30,
+    this.enabled = true,
+  });
+
+  bool get isConfigured => phoneId.isNotEmpty;
+
+  GeoSettings copyWith({
+    String? shomeHost,
+    String? phoneId,
+    String? phoneName,
+    String? homeSsid,
+    String? cloudMqttHost,
+    int? cloudMqttPort,
+    String? cloudMqttUser,
+    String? cloudMqttPassword,
+    String? mailruLogin,
+    String? mailruPassword,
+    int? updateIntervalSec,
+    bool? enabled,
+  }) {
+    return GeoSettings(
+      shomeHost: shomeHost ?? this.shomeHost,
+      phoneId: phoneId ?? this.phoneId,
+      phoneName: phoneName ?? this.phoneName,
+      homeSsid: homeSsid ?? this.homeSsid,
+      cloudMqttHost: cloudMqttHost ?? this.cloudMqttHost,
+      cloudMqttPort: cloudMqttPort ?? this.cloudMqttPort,
+      cloudMqttUser: cloudMqttUser ?? this.cloudMqttUser,
+      cloudMqttPassword: cloudMqttPassword ?? this.cloudMqttPassword,
+      mailruLogin: mailruLogin ?? this.mailruLogin,
+      mailruPassword: mailruPassword ?? this.mailruPassword,
+      updateIntervalSec: updateIntervalSec ?? this.updateIntervalSec,
+      enabled: enabled ?? this.enabled,
+    );
+  }
+}
+===== END: lib\application\models\geo_settings.dart =====
+
+===== BEGIN: lib\application\state\geo_settings_provider.dart =====
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../models/geo_settings.dart';
+
+final geoSettingsProvider =
+NotifierProvider<GeoSettingsNotifier, GeoSettings>(() {
+  return GeoSettingsNotifier();
+});
+
+class GeoSettingsNotifier extends Notifier<GeoSettings> {
+  @override
+  GeoSettings build() {
+    _load();
+    return GeoSettings();
+  }
+
+  Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    state = GeoSettings(
+      shomeHost: prefs.getString('shome_host') ?? '192.168.1.100',
+      phoneId: prefs.getString('phone_id') ?? '',
+      phoneName: prefs.getString('phone_name') ?? '',
+      cloudMqttHost: prefs.getString('cloud_mqtt_host') ?? '',
+      cloudMqttPort: prefs.getInt('cloud_mqtt_port') ?? 8883,
+      cloudMqttUser: prefs.getString('cloud_mqtt_user') ?? '',
+      cloudMqttPassword: prefs.getString('cloud_mqtt_password') ?? '',
+      mailruLogin: prefs.getString('mailru_login') ?? '',
+      mailruPassword: prefs.getString('mailru_password') ?? '',
+      updateIntervalSec: prefs.getInt('update_interval') ?? 30,
+      enabled: prefs.getBool('enabled') ?? false,
+    );
+  }
+
+  Future<void> update(GeoSettings settings) async {
+    state = settings;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('shome_host', settings.shomeHost);
+    await prefs.setString('phone_id', settings.phoneId);
+    await prefs.setString('phone_name', settings.phoneName);
+    await prefs.setString('cloud_mqtt_host', settings.cloudMqttHost);
+    await prefs.setInt('cloud_mqtt_port', settings.cloudMqttPort);
+    await prefs.setString('cloud_mqtt_user', settings.cloudMqttUser);
+    await prefs.setString('cloud_mqtt_password', settings.cloudMqttPassword);
+    await prefs.setString('mailru_login', settings.mailruLogin);
+    await prefs.setString('mailru_password', settings.mailruPassword);
+    await prefs.setInt('update_interval', settings.updateIntervalSec);
+    await prefs.setBool('enabled', settings.enabled);
+  }
+}
+===== END: lib\application\state\geo_settings_provider.dart =====
+
+===== BEGIN: lib\data\services\foreground_service.dart =====
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'heartbeat_client.dart';
+import 'mailru_service.dart';
+
+/// Точка входа для фонового сервиса.
+@pragma('vm:entry-point')
+void startCallback() {
+  FlutterForegroundTask.setTaskHandler(PresenceTaskHandler());
+}
+
+/// Обработчик фоновых задач.
+class PresenceTaskHandler extends TaskHandler {
+  int _consecutiveFails = 0;
+  HeartbeatClient? _client;
+
+  @override
+  Future<void> onStart(DateTime timestamp, TaskStarter starter) async {
+    final prefs = await SharedPreferences.getInstance();
+    _client = HeartbeatClient(
+      shomeHost: prefs.getString('shome_host') ?? '192.168.1.100',
+      phoneId: prefs.getString('phone_id') ?? '',
+      phoneName: prefs.getString('phone_name') ?? 'Телефон',
+    );
+    debugPrint('🚀 PresenceTaskHandler запущен');
+  }
+
+  @override
+  Future<void> onRepeatEvent(DateTime timestamp) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final battery = await _getBattery();
+
+      // 1. Отправляем heartbeat в SHome
+      final ok = await _client!.sendHeartbeat(battery: battery);
+
+      if (ok) {
+        // ДОМА — сбрасываем счётчик, ничего в облако не пишем
+        _consecutiveFails = 0;
+        await prefs.setInt(
+          'last_home_ts',
+          DateTime.now().millisecondsSinceEpoch,
+        );
+        await prefs.setBool('is_via_wifi', true);
+
+        FlutterForegroundTask.sendDataToMain({
+          'event': 'heartbeat_ok',
+          'ts': DateTime.now().millisecondsSinceEpoch,
+        });
+        return;
+      }
+
+      // 2. FAIL — увеличиваем счётчик
+      _consecutiveFails++;
+      await prefs.setBool('is_via_wifi', false);
+
+      FlutterForegroundTask.sendDataToMain({
+        'event': 'heartbeat_fail',
+        'fails': _consecutiveFails,
+        'ts': DateTime.now().millisecondsSinceEpoch,
+      });
+
+      debugPrint('❌ FAIL #$_consecutiveFails');
+
+      // 3. Нужно 3 подряд FAIL (90 сек) чтобы признать "ушёл"
+      if (_consecutiveFails < 3) {
+        debugPrint('⏳ Ждём подтверждения (нужно 3)');
+        return;
+      }
+
+      // 4. Уверены что ушёл — получаем GPS
+      debugPrint('🚶 УШЁЛ (3 FAIL подряд) → получаем GPS');
+
+      double? lat;
+      double? lng;
+      double? accuracy;
+
+      try {
+        final pos = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.high,
+            timeLimit: Duration(seconds: 30),
+          ),
+        );
+        lat = pos.latitude;
+        lng = pos.longitude;
+        accuracy = pos.accuracy;
+      } catch (e) {
+        debugPrint('❌ GPS ошибка: $e');
+      }
+
+      // 5. Пишем в облако
+      final mailruLogin = prefs.getString('mailru_login') ?? '';
+      final mailruPassword = prefs.getString('mailru_password') ?? '';
+      final phoneId = prefs.getString('phone_id') ?? '';
+
+      if (mailruLogin.isNotEmpty && mailruPassword.isNotEmpty) {
+        await MailruService.ensureConnected(
+          login: mailruLogin,
+          password: mailruPassword,
+        );
+
+        final now = DateTime.now().millisecondsSinceEpoch;
+        final data = {
+          'phoneId': phoneId,
+          'status': 'away',
+          'lat': lat,
+          'lng': lng,
+          'accuracy': accuracy,
+          'battery': battery,
+          'ts': now,
+          'companionVersion': '1.0.0',
+        };
+
+        final path = 'SHome/presence/$phoneId.json';
+        final success = await MailruService.uploadFile(path, jsonEncode(data));
+
+        if (success) {
+          await prefs.setInt('last_gps_sent', now);
+          FlutterForegroundTask.sendDataToMain({
+            'event': 'gps_sent',
+            'ts': now,
+          });
+          debugPrint('✅ Away отправлен в облако');
+        }
+      }
+    } catch (e, st) {
+      debugPrint('❌ onRepeatEvent error: $e\n$st');
+    }
+  }
+
+  Future<int> _getBattery() async {
+    try {
+      // TODO: подключить battery_plus
+      return 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  @override
+  Future<void> onDestroy(DateTime timestamp, bool isTimeout) async {
+    debugPrint('🛑 Foreground service stopped');
+  }
+
+  @override
+  void onReceiveData(Object data) {}
+
+  @override
+  void onNotificationPressed() {
+    FlutterForegroundTask.launchApp();
+  }
+
+  @override
+  void onNotificationDismissed() {}
+}
+
+/// Менеджер foreground service.
+class ForegroundServiceManager {
+  static int _intervalMs = 60000;
+
+  static Future<void> init({int intervalMs = 60000}) async {
+    _intervalMs = intervalMs < 60000 ? 60000 : intervalMs;
+
+    FlutterForegroundTask.init(
+      androidNotificationOptions: AndroidNotificationOptions(
+        channelId: 'shome_geo_service',
+        channelName: 'SHome-GEO',
+        channelDescription: 'Отправка координат в SHome',
+        channelImportance: NotificationChannelImportance.LOW,
+        priority: NotificationPriority.LOW,
+      ),
+      iosNotificationOptions: const IOSNotificationOptions(
+        showNotification: true,
+        playSound: false,
+      ),
+      foregroundTaskOptions: ForegroundTaskOptions(
+        eventAction: ForegroundTaskEventAction.repeat(_intervalMs),
+        autoRunOnBoot: true,
+        autoRunOnMyPackageReplaced: true,
+        allowWakeLock: true,
+        allowWifiLock: true,
+      ),
+    );
+
+    debugPrint('🔧 ForegroundServiceManager.init: interval=$_intervalMs мс');
+  }
+
+  static Future<bool> start() async {
+    final permission =
+    await FlutterForegroundTask.checkNotificationPermission();
+    if (permission != NotificationPermission.granted) {
+      await FlutterForegroundTask.requestNotificationPermission();
+    }
+
+    if (await FlutterForegroundTask.isRunningService) {
+      debugPrint('ℹ️ Сервис уже запущен');
+      return true;
+    }
+
+    await FlutterForegroundTask.startService(
+      notificationTitle: 'SHome-GEO активно',
+      notificationText: 'Отправка координат. Остановить — в приложении',
+      callback: startCallback,
+      serviceTypes: [ForegroundServiceTypes.location],
+    );
+
+    debugPrint('✅ Сервис запущен');
+    return true;
+  }
+
+  static Future<void> stop() async {
+    await FlutterForegroundTask.stopService();
+    debugPrint('⏹ Сервис остановлен');
+  }
+
+  static Future<void> restart({required int intervalMs}) async {
+    debugPrint('🔄 Перезапуск сервиса с интервалом $intervalMs мс');
+    await stop();
+    await init(intervalMs: intervalMs);
+    await start();
+  }
+
+  static Future<bool> isRunning() async {
+    return await FlutterForegroundTask.isRunningService;
+  }
+}
+===== END: lib\data\services\foreground_service.dart =====
+
+===== BEGIN: lib\data\services\heartbeat_client.dart =====
+import 'dart:async';
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+
+/// Клиент для отправки heartbeat в SHome.
+class HeartbeatClient {
+  final String shomeHost;
+  final int port;
+  final String phoneId;
+  final String phoneName;
+
+  HeartbeatClient({
+    required this.shomeHost,
+    this.port = 7777,
+    required this.phoneId,
+    required this.phoneName,
+  });
+
+  /// Отправляет heartbeat. Возвращает true если SHome доступен.
+  /// 3 попытки с интервалом 2 сек внутри одного вызова.
+  Future<bool> sendHeartbeat({
+    required int battery,
+    String? ssid,
+  }) async {
+    const attempts = 3;
+    const retryDelay = Duration(seconds: 2);
+    const timeout = Duration(seconds: 3);
+
+    final url = Uri.parse(
+      'http://$shomeHost:$port/heartbeat?phoneId=$phoneId',
+    );
+
+    for (var i = 0; i < attempts; i++) {
+      try {
+        final response = await http.post(
+          url,
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'phoneId': phoneId,
+            'phoneName': phoneName,
+            'status': 'home',
+            'battery': battery,
+            'ssid': ssid,
+          }),
+        ).timeout(timeout);
+
+        if (response.statusCode == 200) {
+          debugPrint('💓 Heartbeat OK (попытка ${i + 1})');
+          return true;
+        }
+      } catch (e) {
+        debugPrint('💔 Heartbeat FAIL ${i + 1}/$attempts: $e');
+        if (i < attempts - 1) {
+          await Future.delayed(retryDelay);
+        }
+      }
+    }
+
+    debugPrint('💔 Heartbeat: все $attempts попытки провалились');
+    return false;
+  }
+
+  /// Простая проверка /ping (без body).
+  Future<bool> ping() async {
+    try {
+      final response = await http.get(
+        Uri.parse('http://$shomeHost:$port/ping'),
+      ).timeout(const Duration(seconds: 2));
+      return response.statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
+}
+===== END: lib\data\services\heartbeat_client.dart =====
+
+===== BEGIN: lib\data\services\location_service.dart =====
+import 'dart:io';
+import 'package:geolocator/geolocator.dart';
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:path_provider/path_provider.dart';
+
+class LocationService {
+  static Future<int> getLastSentAge() async {
+    try {
+      // Сначала пробуем файл (надёжнее для isolate)
+      final dir = await getApplicationDocumentsDirectory();
+      final file = File('${dir.path}/last_gps_sent.txt');
+      if (await file.exists()) {
+        final content = await file.readAsString();
+        final lastSent = int.tryParse(content) ?? 0;
+        if (lastSent > 0) {
+          return DateTime.now().millisecondsSinceEpoch - lastSent;
+        }
+      }
+
+      // Fallback — SharedPreferences с reload
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
+      final lastSent = prefs.getInt('last_gps_sent') ?? 0;
+      if (lastSent == 0) return -1;
+      return DateTime.now().millisecondsSinceEpoch - lastSent;
+    } catch (e) {
+      debugPrint('❌ Ошибка getLastSentAge: $e');
+      return -1;
+    }
+  }
+
+  static Future<bool> requestPermission() async {
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) return false;
+
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+    if (permission == LocationPermission.deniedForever) return false;
+    return permission == LocationPermission.whileInUse ||
+        permission == LocationPermission.always;
+  }
+
+  static Future<Position?> getCurrentPosition() async {
+    try {
+      final hasPermission = await requestPermission();
+      if (!hasPermission) {
+        debugPrint('❌ Нет разрешения на GPS');
+        return null;
+      }
+
+      return await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 10),
+        ),
+      );
+    } catch (e) {
+      debugPrint('❌ Ошибка GPS: $e');
+      return null;
+    }
+  }
+}
+===== END: lib\data\services\location_service.dart =====
+
+===== BEGIN: lib\data\services\mailru_service.dart =====
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:webdav_client/webdav_client.dart' as webdav;
+
+class MailruService {
+  static webdav.Client? _client;
+  static String? _currentLogin;
+
+  /// Умное подключение: если уже подключены с тем же логином — переиспользуем.
+  /// Если логин изменился или клиента нет — подключаемся заново.
+  static Future<bool> ensureConnected({
+    required String login,
+    required String password,
+  }) async {
+    // Уже подключены с тем же логином — переиспользуем
+    if (_client != null && _currentLogin == login) {
+      return true;
+    }
+
+    // Логин изменился или клиента нет — сбрасываем и подключаемся
+    _client = null;
+    _currentLogin = null;
+
+    return await connect(login: login, password: password);
+  }
+
+  /// Подключение к Mail.ru Cloud через WebDAV.
+  static Future<bool> connect({
+    required String login,
+    required String password,
+  }) async {
+    try {
+      _client = webdav.newClient(
+        'https://webdav.cloud.mail.ru',
+        user: login,
+        password: password,
+      );
+      _client!.setConnectTimeout(10000);
+      _client!.setSendTimeout(10000);
+      _client!.setReceiveTimeout(10000);
+
+      await _client!.ping();
+
+      // Создаём папки (игнорируем ошибки "уже существует")
+      try { await _client!.mkdir('/SHome'); } catch (_) {}
+      try { await _client!.mkdir('/SHome/presence'); } catch (_) {}
+
+      _currentLogin = login;
+      debugPrint('✅ Mail.ru Cloud подключён: $login');
+      return true;
+    } catch (e) {
+      debugPrint('❌ Ошибка Mail.ru: $e');
+      _client = null;
+      _currentLogin = null;
+      return false;
+    }
+  }
+
+  /// Загрузить файл.
+  static Future<bool> uploadFile(String path, String content) async {
+    if (_client == null) return false;
+    try {
+      // Создаём промежуточные папки
+      final parts = path.split('/');
+      if (parts.length > 1) {
+        String currentPath = '';
+        for (int i = 0; i < parts.length - 1; i++) {
+          currentPath += '/${parts[i]}';
+          try {
+            await _client!.mkdir(currentPath);
+          } catch (_) {
+            // Папка уже существует
+          }
+        }
+      }
+
+      final bytes = utf8.encode(content);
+      await _client!.write(path, bytes);
+      debugPrint('📤 Загружено: $path');
+      return true;
+    } catch (e) {
+      debugPrint('❌ Ошибка загрузки: $e');
+      return false;
+    }
+  }
+
+  /// Скачать файл.
+  static Future<String?> downloadFile(String path) async {
+    if (_client == null) return null;
+    try {
+      final bytes = await _client!.read(path);
+      debugPrint('📥 Скачано: $path');
+      return utf8.decode(bytes);
+    } catch (e) {
+      debugPrint('❌ Ошибка скачивания: $e');
+      return null;
+    }
+  }
+
+  /// Удалить файл.
+  static Future<bool> deleteFile(String path) async {
+    if (_client == null) return false;
+    try {
+      await _client!.remove(path);
+      return true;
+    } catch (e) {
+      debugPrint('❌ Ошибка удаления: $e');
+      return false;
+    }
+  }
+
+  /// Создать папку.
+  static Future<bool> createFolder(String path) async {
+    if (_client == null) return false;
+    try {
+      await _client!.mkdir(path);
+      return true;
+    } catch (e) {
+      debugPrint('⚠️ Папка уже существует или ошибка: $e');
+      return false;
+    }
+  }
+
+  /// Проверить подключение.
+  static bool get isConnected => _client != null;
+
+  /// Отключиться (сбросить клиент).
+  static void disconnect() {
+    _client = null;
+    _currentLogin = null;
+  }
+}
+===== END: lib\data\services\mailru_service.dart =====
+
+===== BEGIN: lib\data\services\mqtt_service.dart =====
+import 'dart:async';
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:mqtt_client/mqtt_client.dart';
+import 'package:mqtt_client/mqtt_server_client.dart';
+
+class GeoMqttService {
+  MqttServerClient? _client;
+  String? _pairId;
+  String? _phoneId;
+  bool _connected = false;
+
+  bool get isConnected => _connected;
+
+  Future<bool> connect({
+    required String host,
+    required int port,
+    required String phoneId,
+    String? user,
+    String? password,
+  }) async {
+    try {
+      _phoneId = phoneId;
+
+      final clientId = 'shome_geo_${phoneId}_${DateTime.now().millisecondsSinceEpoch}';
+      _client = MqttServerClient.withPort(host, clientId, port);
+      _client!.logging(on: false);
+      _client!.keepAlivePeriod = 30;
+      _client!.connectTimeoutPeriod = 5000;
+
+      if (user != null && user.isNotEmpty) {
+        _client!.connectionMessage = MqttConnectMessage()
+            .withClientIdentifier(clientId)
+            .authenticateAs(user, password ?? '')
+            .startClean();
+      } else {
+        _client!.connectionMessage = MqttConnectMessage()
+            .withClientIdentifier(clientId)
+            .startClean();
+      }
+
+      await _client!.connect();
+
+      if (_client!.connectionStatus?.state == MqttConnectionState.connected) {
+        _connected = true;
+        debugPrint('✅ MQTT подключён: $host:$port');
+        return true;
+      } else {
+        debugPrint('❌ MQTT не подключён');
+        _client!.disconnect();
+        return false;
+      }
+    } catch (e) {
+      debugPrint('❌ Ошибка MQTT: $e');
+      _connected = false;
+      return false;
+    }
+  }
+
+  Future<void> publishLocation({
+    required double lat,
+    required double lng,
+    required double accuracy,
+    required int battery,
+    String? ssid,
+  }) async {
+    if (_client == null || !_connected) return;
+
+    final topic = 'home/presence/$_pairId/$_phoneId';
+    final payload = jsonEncode({
+      'lat': lat,
+      'lng': lng,
+      'accuracy': accuracy,
+      'battery': battery,
+      'ssid': ssid,
+      'ts': DateTime.now().millisecondsSinceEpoch,
+    });
+
+    final builder = MqttClientPayloadBuilder();
+    builder.addString(payload);
+    _client!.publishMessage(topic, MqttQos.atMostOnce, builder.payload!);
+    debugPrint('📤 Отправлено: $payload');
+  }
+
+  void disconnect() {
+    _client?.disconnect();
+    _connected = false;
+  }
+}
+===== END: lib\data\services\mqtt_service.dart =====
+
+===== BEGIN: lib\data\services\presence_service.dart =====
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../application/state/geo_settings_provider.dart';
+import 'foreground_service.dart';
+import 'location_service.dart';
+
+class PresenceService {
+  final WidgetRef ref;
+  bool _running = false;
+  int _lastSentAge = -1;
+
+  PresenceService(this.ref);
+
+  bool get isRunning => _running;
+  int get lastSentAge => _lastSentAge;
+
+  void setLastSentAge(int age) {
+    _lastSentAge = age;
+  }
+
+  Future<void> start() async {
+    debugPrint('▶️ start() вызван');
+    if (_running) {
+      debugPrint('⚠️ Уже запущено');
+      return;
+    }
+
+    final settings = ref.read(geoSettingsProvider);
+    if (!settings.isConfigured) {
+      debugPrint('⚠️ Настройки не заполнены');
+      return;
+    }
+
+    final hasGpsPermission = await LocationService.requestPermission();
+    if (!hasGpsPermission) {
+      debugPrint('⚠️ Нет разрешения GPS');
+      return;
+    }
+
+    await ForegroundServiceManager.start();
+
+    _running = true;
+    await updateStatus();
+
+    debugPrint('✅ PresenceService запущен');
+  }
+
+  Future<void> updateStatus() async {
+    _lastSentAge = await LocationService.getLastSentAge();
+  }
+
+  void stop() {
+    ForegroundServiceManager.stop();
+    _running = false;
+    debugPrint('⏹ PresenceService остановлен');
+  }
+}
+===== END: lib\data\services\presence_service.dart =====
+
+===== BEGIN: lib\main.dart =====
+import 'package:flutter/material.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'data/services/foreground_service.dart';
+import 'presentation/screens/home_screen.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Читаем интервал из настроек
+  final prefs = await SharedPreferences.getInstance();
+  final intervalSec = prefs.getInt('update_interval') ?? 60;
+  final safeInterval = intervalSec < 60 ? 60 : intervalSec;
+  debugPrint('🔧 Интервал из настроек: $safeInterval сек');
+
+  // Инициализируем сервис с интервалом
+  await ForegroundServiceManager.init(intervalMs: safeInterval * 1000);
+
+  FlutterForegroundTask.addTaskDataCallback((data) {
+    debugPrint('📩 Из сервиса: $data');
+    // Здесь можно обновить состояние
+  });
+
+  runApp(const ProviderScope(child: SHomeGeoApp()));
+}
+
+class SHomeGeoApp extends StatelessWidget {
+  const SHomeGeoApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'SHome-GEO',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+===== END: lib\main.dart =====
+
+===== BEGIN: lib\presentation\screens\home_screen.dart =====
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../application/models/geo_settings.dart';
+import '../../application/state/geo_settings_provider.dart';
+import '../../data/services/foreground_service.dart';
+import '../../data/services/presence_service.dart';
+import 'settings_screen.dart';
+
+class HomeScreen extends ConsumerStatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  late final PresenceService _presence;
+  Timer? _uiTimer;
+
+  // ─── Wi-Fi статус ───
+  bool _viaWifi = false;
+  int _lastWifiPingOk = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _presence = PresenceService(ref);
+
+    // Подписываемся на события из фонового сервиса
+    FlutterForegroundTask.addTaskDataCallback(_handleServiceEvent);
+
+    // Периодическое обновление UI
+    _uiTimer = Timer.periodic(const Duration(seconds: 5), (_) async {
+      await _presence.updateStatus();
+      await _refreshWifiStatus();
+      if (mounted) setState(() {});
+    });
+
+    // Следим за изменениями настроек
+    ref.listenManual(geoSettingsProvider, (previous, next) {
+      debugPrint('🔧 Настройки изменились: enabled=${next.enabled}');
+      _onSettingsChanged(previous, next);
+    });
+
+    // Автозапуск сервиса
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final isRunning = await ForegroundServiceManager.isRunning();
+      debugPrint('🔧 Сервис запущен: $isRunning');
+
+      if (!isRunning) {
+        final settings = ref.read(geoSettingsProvider);
+        if (settings.enabled) {
+          debugPrint('⚠️ Сервис не запущен, выключаю ползунок');
+          ref.read(geoSettingsProvider.notifier).update(
+            settings.copyWith(enabled: false),
+          );
+        }
+      } else {
+        // Если сервис запущен, но ползунок выключен — включаем
+        final settings = ref.read(geoSettingsProvider);
+        if (!settings.enabled) {
+          ref.read(geoSettingsProvider.notifier).update(
+            settings.copyWith(enabled: true),
+          );
+        }
+        _presence.start();
+      }
+    });
+  }
+
+  /// Обработка событий из фонового сервиса.
+  void _handleServiceEvent(Object data) {
+    if (data is! Map) return;
+
+    final event = data['event'] as String?;
+    debugPrint('📩 event: $event');
+
+    switch (event) {
+      case 'heartbeat_ok':
+        if (mounted) {
+          setState(() {
+            _viaWifi = true;
+            _lastWifiPingOk = DateTime.now().millisecondsSinceEpoch;
+          });
+        }
+        break;
+
+      case 'heartbeat_fail':
+        if (mounted) {
+          setState(() => _viaWifi = false);
+        }
+        break;
+
+      case 'gps_sent':
+        final ts = data['ts'] as int?;
+        if (ts != null) {
+          final age = DateTime.now().millisecondsSinceEpoch - ts;
+          _presence.setLastSentAge(age);
+          if (mounted) setState(() {});
+        }
+        break;
+    }
+  }
+
+  /// Обновляет Wi-Fi статус из SharedPreferences.
+  Future<void> _refreshWifiStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _viaWifi = prefs.getBool('is_via_wifi') ?? false;
+      _lastWifiPingOk = prefs.getInt('last_home_ts') ?? 0;
+    });
+  }
+
+  /// Реакция на изменение настроек.
+  Future<void> _onSettingsChanged(
+      GeoSettings? previous, GeoSettings next) async {
+    debugPrint(
+        '🔧 _onSettingsChanged: enabled=${next.enabled}, isConfigured=${next.isConfigured}');
+
+    if (next.enabled && next.isConfigured) {
+      if (!_presence.isRunning) {
+        await _presence.start();
+      }
+    } else {
+      if (_presence.isRunning) {
+        _presence.stop();
+      }
+    }
+
+    if (!mounted) return;
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _uiTimer?.cancel();
+    super.dispose();
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // UI WIDGETS
+  // ═══════════════════════════════════════════════════════════════
+
+  Widget _buildStatusCard() {
+    final isRunning = _presence.isRunning;
+
+    return Card(
+      color: isRunning ? Colors.green.shade50 : Colors.grey.shade200,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Icon(
+              isRunning ? Icons.check_circle : Icons.pause_circle,
+              size: 48,
+              color: isRunning ? Colors.green : Colors.grey,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              isRunning ? 'Активно' : 'Не активно',
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (_presence.lastSentAge >= 0)
+              Text(
+                'Последняя отправка GPS: ${_formatAge(_presence.lastSentAge)}',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: _presence.lastSentAge < 300000
+                      ? Colors.green
+                      : Colors.orange,
+                ),
+              )
+            else
+              const Text(
+                'GPS ещё не отправлялся',
+                style: TextStyle(fontSize: 12, color: Colors.grey),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWifiCard() {
+    final age = _lastWifiPingOk > 0
+        ? DateTime.now().millisecondsSinceEpoch - _lastWifiPingOk
+        : -1;
+    final isFresh = age >= 0 && age < 90000;
+
+    return Card(
+      child: ListTile(
+        leading: Icon(
+          _viaWifi ? Icons.wifi : Icons.wifi_off,
+          color: _viaWifi ? Colors.green : Colors.grey,
+          size: 36,
+        ),
+        title: Text(
+          _viaWifi ? '🏠 Дома (SHome доступен)' : 'Вне дома',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Text(
+          age < 0
+              ? 'Ещё не проверяли'
+              : isFresh
+              ? 'Heartbeat OK ${_formatAge(age)}'
+              : 'Последний OK: ${_formatAge(age)}',
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPhoneCard(GeoSettings settings) {
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.phone),
+        title: Text(
+          settings.phoneName.isEmpty ? 'Телефон' : settings.phoneName,
+        ),
+        subtitle: Text(
+          'ID: ${settings.phoneId.isEmpty ? "не задан" : settings.phoneId}',
+        ),
+      ),
+    );
+  }
+
+  Widget _buildIntervalCard(GeoSettings settings) {
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.timer),
+        title: Text('Интервал: ${settings.updateIntervalSec} сек'),
+      ),
+    );
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // BUILD
+  // ═══════════════════════════════════════════════════════════════
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = ref.watch(geoSettingsProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('SHome-GEO'),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SettingsScreen()),
+              );
+            },
+          ),
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: ListView(
+          children: [
+            _buildStatusCard(),
+            const SizedBox(height: 16),
+            _buildWifiCard(),
+            const SizedBox(height: 16),
+            _buildPhoneCard(settings),
+            _buildIntervalCard(settings),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // HELPERS
+  // ═══════════════════════════════════════════════════════════════
+
+  String _formatAge(int ms) {
+    final sec = ms ~/ 1000;
+    if (sec < 60) return 'только что';
+    final min = sec ~/ 60;
+    if (min < 60) return '$min мин назад';
+    final hours = min ~/ 60;
+    if (hours < 24) return '$hours ч назад';
+    final days = hours ~/ 24;
+    return '$days дн назад';
+  }
+}
+===== END: lib\presentation\screens\home_screen.dart =====
+
+===== BEGIN: lib\presentation\screens\settings_screen.dart =====
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../application/models/geo_settings.dart';
+import '../../application/state/geo_settings_provider.dart';
+import '../../data/services/foreground_service.dart';
+
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(geoSettingsProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Настройки')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          // ─── Включение ───
+          SwitchListTile(
+            title: const Text('Включить отслеживание'),
+            subtitle: const Text('Автоматически отправлять координаты'),
+            value: settings.enabled,
+            onChanged: (val) {
+              debugPrint('💾 Ползунок: enabled=$val');
+              ref
+                  .read(geoSettingsProvider.notifier)
+                  .update(settings.copyWith(enabled: val));
+            },
+          ),
+          const Divider(height: 32),
+
+          // ─── Связка ───
+          _buildCard(
+            context: context,
+            icon: Icons.phone_android,
+            color: Colors.blue,
+            title: 'Связка',
+            subtitle: settings.phoneId.isEmpty
+                ? 'Не настроено'
+                : '${settings.phoneName} (${settings.phoneId})',
+            onTap: () => _showPhoneDialog(context, ref, settings),
+          ),
+
+          // ─── Mail.ru ───
+          _buildCard(
+            context: context,
+            icon: Icons.cloud,
+            color: Colors.lightBlue,
+            title: 'Mail.ru Cloud',
+            subtitle: settings.mailruLogin.isEmpty
+                ? 'Не настроено'
+                : settings.mailruLogin,
+            onTap: () => _showMailruDialog(context, ref, settings),
+          ),
+
+          // ─── Локальный MQTT ───
+          _buildCard(
+            context: context,
+            icon: Icons.router,
+            color: Colors.cyan,
+            title: 'Shome (планшет)',
+            subtitle: settings.shomeHost.isEmpty
+                ? 'Не настроено'
+                : settings.shomeHost,
+            onTap: () => _showShomeHostDialog(context, ref, settings),
+          ),
+
+          // ─── Облачный MQTT ───
+          _buildCard(
+            context: context,
+            icon: Icons.cloud_queue,
+            color: Colors.purple,
+            title: 'MQTT (облачный)',
+            subtitle: settings.cloudMqttHost.isEmpty
+                ? 'Не настроено'
+                : '${settings.cloudMqttHost}:${settings.cloudMqttPort}',
+            onTap: () => _showCloudMqttDialog(context, ref, settings),
+          ),
+
+          // ─── Интервал ───
+          _buildCard(
+            context: context,
+            icon: Icons.timer,
+            color: Colors.orange,
+            title: 'Интервал отправки',
+            subtitle: '${settings.updateIntervalSec} сек',
+            onTap: () => _showIntervalDialog(context, ref, settings),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCard({
+    required BuildContext context,
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: Icon(icon, color: color, size: 32),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+      ),
+    );
+  }
+
+  // ─── ДИАЛОГИ ───
+
+  void _showPhoneDialog(
+      BuildContext context, WidgetRef ref, GeoSettings settings) {
+    final idCtrl = TextEditingController(text: settings.phoneId);
+    final nameCtrl = TextEditingController(text: settings.phoneName);
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Связка'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: idCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Phone ID',
+                hintText: 'phone_1',
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: nameCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Название',
+                hintText: 'Мой телефон',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Отмена'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              final newId = idCtrl.text.trim();
+              final newName = nameCtrl.text.trim();
+              debugPrint('💾 Phone ID: $newId, Name: $newName');
+              ref.read(geoSettingsProvider.notifier).update(
+                settings.copyWith(
+                  phoneId: newId,
+                  phoneName: newName,
+                ),
+              );
+              Navigator.pop(ctx);
+            },
+            child: const Text('Сохранить'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showMailruDialog(
+      BuildContext context, WidgetRef ref, GeoSettings settings) {
+    final loginCtrl = TextEditingController(text: settings.mailruLogin);
+    final passCtrl = TextEditingController(text: settings.mailruPassword);
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Mail.ru Cloud'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: loginCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Логин',
+                hintText: 'user@mail.ru',
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: passCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Пароль для внешних приложений',
+              ),
+              obscureText: true,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Отмена'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              debugPrint('💾 Mail.ru логин: ${loginCtrl.text.trim()}');
+              ref.read(geoSettingsProvider.notifier).update(
+                settings.copyWith(
+                  mailruLogin: loginCtrl.text.trim(),
+                  mailruPassword: passCtrl.text,
+                ),
+              );
+              Navigator.pop(ctx);
+            },
+            child: const Text('Сохранить'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showShomeHostDialog(
+      BuildContext context, WidgetRef ref, GeoSettings settings) {
+    final ctrl = TextEditingController(text: settings.shomeHost);
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Shome (планшет)'),
+        content: TextField(
+          controller: ctrl,
+          decoration: const InputDecoration(
+            labelText: 'IP адрес',
+            hintText: '192.168.1.100',
+          ),
+          keyboardType: TextInputType.number,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Отмена'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              ref.read(geoSettingsProvider.notifier).update(
+                settings.copyWith(shomeHost: ctrl.text.trim()),
+              );
+              Navigator.pop(ctx);
+            },
+            child: const Text('Сохранить'),
+          ),
+        ],
+      ),
+    );
+  }
+
+
+  void _showCloudMqttDialog(
+      BuildContext context, WidgetRef ref, GeoSettings settings) {
+    final hostCtrl = TextEditingController(text: settings.cloudMqttHost);
+    final portCtrl =
+    TextEditingController(text: settings.cloudMqttPort.toString());
+    final userCtrl = TextEditingController(text: settings.cloudMqttUser);
+    final passCtrl = TextEditingController(text: settings.cloudMqttPassword);
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Облачный MQTT'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: hostCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Host',
+                  hintText: 'xxx.hivemq.cloud',
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: portCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Port',
+                  hintText: '8883',
+                ),
+                keyboardType: TextInputType.number,
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: userCtrl,
+                decoration: const InputDecoration(labelText: 'Username'),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: passCtrl,
+                decoration: const InputDecoration(labelText: 'Password'),
+                obscureText: true,
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Отмена'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              ref.read(geoSettingsProvider.notifier).update(
+                settings.copyWith(
+                  cloudMqttHost: hostCtrl.text.trim(),
+                  cloudMqttPort: int.tryParse(portCtrl.text) ?? 8883,
+                  cloudMqttUser: userCtrl.text.trim(),
+                  cloudMqttPassword: passCtrl.text,
+                ),
+              );
+              Navigator.pop(ctx);
+            },
+            child: const Text('Сохранить'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showIntervalDialog(
+      BuildContext context, WidgetRef ref, GeoSettings settings) {
+    final ctrl =
+    TextEditingController(text: settings.updateIntervalSec.toString());
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) {
+          final interval = int.tryParse(ctrl.text) ?? 0;
+          final isValid = interval >= 60;
+
+          return AlertDialog(
+            title: const Text('Интервал отправки'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: ctrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Секунды',
+                    hintText: '60',
+                    helperText: 'Минимум 60 секунд',
+                  ),
+                  keyboardType: TextInputType.number,
+                  onChanged: (val) {
+                    setDialogState(() {});
+                  },
+                ),
+                if (!isValid && ctrl.text.isNotEmpty)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: Text(
+                      '⚠️ Минимум 60 секунд',
+                      style: TextStyle(color: Colors.red, fontSize: 12),
+                    ),
+                  ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Отмена'),
+              ),
+              ElevatedButton(
+                onPressed: !isValid
+                    ? null
+                    : () async {
+                  // Сохраняем настройки
+                  await ref.read(geoSettingsProvider.notifier).update(
+                    settings.copyWith(updateIntervalSec: interval),
+                  );
+
+                  // Перезапускаем сервис, если он запущен
+                  if (await ForegroundServiceManager.isRunning()) {
+                    debugPrint('🔄 Перезапуск сервиса');
+                    await ForegroundServiceManager.restart(
+                      intervalMs: interval * 1000,
+                    );
+                  }
+
+                  if (!context.mounted) return;
+                  Navigator.pop(ctx);
+                },
+                child: const Text('Сохранить'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+===== END: lib\presentation\screens\settings_screen.dart =====
+
+===== BEGIN: LICENSE.txt =====
+SHome-GEO � Free Proprietary License
+Version 1.0.0
+
+Copyright (c) 2026 votsurX. All rights reserved.
+Developer: ArchitectCO
+
+===============================================================
+
+���������:
+
+? ���������� �������������
+? ��������� �� ����� ���������� ���������
+? ������������� � SHome
+? ��������������� � ���������� ����
+? ������ � �������������� �������������
+
+===============================================================
+
+���������:
+
+? ����������� ����
+? �����������
+? �������
+? ������������� � ������� ��������
+? ������-����������
+? �������� ����������� �� ��������� ������
+
+===============================================================
+
+�������:
+
+1. ���������� ��������������� "��� ����".
+2. ����� �� ���� ��������������� �� �����.
+3. �������� ����� ���� ��������.
+
+===============================================================
+
+��������:
+
+votsurx@gmail.com
+===== END: LICENSE.txt =====
+
+===== BEGIN: linux\CMakeLists.txt =====
+# Project-level configuration.
+cmake_minimum_required(VERSION 3.13)
+project(runner LANGUAGES CXX)
+
+# The name of the executable created for the application. Change this to change
+# the on-disk name of your application.
+set(BINARY_NAME "shome_geo")
+# The unique GTK application identifier for this application. See:
+# https://wiki.gnome.org/HowDoI/ChooseApplicationID
+set(APPLICATION_ID "com.architectco.shome_geo")
+
+# Explicitly opt in to modern CMake behaviors to avoid warnings with recent
+# versions of CMake.
+cmake_policy(SET CMP0063 NEW)
+
+# Load bundled libraries from the lib/ directory relative to the binary.
+set(CMAKE_INSTALL_RPATH "$ORIGIN/lib")
+
+# Root filesystem for cross-building.
+if(FLUTTER_TARGET_PLATFORM_SYSROOT)
+  set(CMAKE_SYSROOT ${FLUTTER_TARGET_PLATFORM_SYSROOT})
+  set(CMAKE_FIND_ROOT_PATH ${CMAKE_SYSROOT})
+  set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+  set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+  set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+  set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+endif()
+
+# Define build configuration options.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE "Debug" CACHE
+    STRING "Flutter build mode" FORCE)
+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS
+    "Debug" "Profile" "Release")
+endif()
+
+# Compilation settings that should be applied to most targets.
+#
+# Be cautious about adding new options here, as plugins use this function by
+# default. In most cases, you should add new options to specific targets instead
+# of modifying this function.
+function(APPLY_STANDARD_SETTINGS TARGET)
+  target_compile_features(${TARGET} PUBLIC cxx_std_14)
+  target_compile_options(${TARGET} PRIVATE -Wall -Werror)
+  target_compile_options(${TARGET} PRIVATE "$<$<NOT:$<CONFIG:Debug>>:-O3>")
+  target_compile_definitions(${TARGET} PRIVATE "$<$<NOT:$<CONFIG:Debug>>:NDEBUG>")
+endfunction()
+
+# Flutter library and tool build rules.
+set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
+add_subdirectory(${FLUTTER_MANAGED_DIR})
+
+# System-level dependencies.
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
+
+# Application build; see runner/CMakeLists.txt.
+add_subdirectory("runner")
+
+# Run the Flutter tool portions of the build. This must not be removed.
+add_dependencies(${BINARY_NAME} flutter_assemble)
+
+# Only the install-generated bundle's copy of the executable will launch
+# correctly, since the resources must in the right relative locations. To avoid
+# people trying to run the unbundled copy, put it in a subdirectory instead of
+# the default top-level location.
+set_target_properties(${BINARY_NAME}
+  PROPERTIES
+  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/intermediates_do_not_run"
+)
+
+
+# Generated plugin build rules, which manage building the plugins and adding
+# them to the application.
+include(flutter/generated_plugins.cmake)
+
+
+# === Installation ===
+# By default, "installing" just makes a relocatable bundle in the build
+# directory.
+set(BUILD_BUNDLE_DIR "${PROJECT_BINARY_DIR}/bundle")
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+  set(CMAKE_INSTALL_PREFIX "${BUILD_BUNDLE_DIR}" CACHE PATH "..." FORCE)
+endif()
+
+# Start with a clean build bundle directory every time.
+install(CODE "
+  file(REMOVE_RECURSE \"${BUILD_BUNDLE_DIR}/\")
+  " COMPONENT Runtime)
+
+set(INSTALL_BUNDLE_DATA_DIR "${CMAKE_INSTALL_PREFIX}/data")
+set(INSTALL_BUNDLE_LIB_DIR "${CMAKE_INSTALL_PREFIX}/lib")
+
+install(TARGETS ${BINARY_NAME} RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}"
+  COMPONENT Runtime)
+
+install(FILES "${FLUTTER_ICU_DATA_FILE}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
+  COMPONENT Runtime)
+
+install(FILES "${FLUTTER_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+  COMPONENT Runtime)
+
+foreach(bundled_library ${PLUGIN_BUNDLED_LIBRARIES})
+  install(FILES "${bundled_library}"
+    DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+    COMPONENT Runtime)
+endforeach(bundled_library)
+
+# Copy the native assets provided by the build.dart from all packages.
+set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/linux/")
+install(DIRECTORY "${NATIVE_ASSETS_DIR}"
+   DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+   COMPONENT Runtime)
+
+# Fully re-copy the assets directory on each build to avoid having stale files
+# from a previous install.
+set(FLUTTER_ASSET_DIR_NAME "flutter_assets")
+install(CODE "
+  file(REMOVE_RECURSE \"${INSTALL_BUNDLE_DATA_DIR}/${FLUTTER_ASSET_DIR_NAME}\")
+  " COMPONENT Runtime)
+install(DIRECTORY "${PROJECT_BUILD_DIR}/${FLUTTER_ASSET_DIR_NAME}"
+  DESTINATION "${INSTALL_BUNDLE_DATA_DIR}" COMPONENT Runtime)
+
+# Install the AOT library on non-Debug builds only.
+if(NOT CMAKE_BUILD_TYPE MATCHES "Debug")
+  install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+    COMPONENT Runtime)
+endif()
+
+===== END: linux\CMakeLists.txt =====
+
+===== BEGIN: linux\flutter\CMakeLists.txt =====
+# This file controls Flutter-level build steps. It should not be edited.
+cmake_minimum_required(VERSION 3.10)
+
+set(EPHEMERAL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/ephemeral")
+
+# Configuration provided via flutter tool.
+include(${EPHEMERAL_DIR}/generated_config.cmake)
+
+# TODO: Move the rest of this into files in ephemeral. See
+# https://github.com/flutter/flutter/issues/57146.
+
+# Serves the same purpose as list(TRANSFORM ... PREPEND ...),
+# which isn't available in 3.10.
+function(list_prepend LIST_NAME PREFIX)
+    set(NEW_LIST "")
+    foreach(element ${${LIST_NAME}})
+        list(APPEND NEW_LIST "${PREFIX}${element}")
+    endforeach(element)
+    set(${LIST_NAME} "${NEW_LIST}" PARENT_SCOPE)
+endfunction()
+
+# === Flutter Library ===
+# System-level dependencies.
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
+pkg_check_modules(GLIB REQUIRED IMPORTED_TARGET glib-2.0)
+pkg_check_modules(GIO REQUIRED IMPORTED_TARGET gio-2.0)
+
+set(FLUTTER_LIBRARY "${EPHEMERAL_DIR}/libflutter_linux_gtk.so")
+
+# Published to parent scope for install step.
+set(FLUTTER_LIBRARY ${FLUTTER_LIBRARY} PARENT_SCOPE)
+set(FLUTTER_ICU_DATA_FILE "${EPHEMERAL_DIR}/icudtl.dat" PARENT_SCOPE)
+set(PROJECT_BUILD_DIR "${PROJECT_DIR}/build/" PARENT_SCOPE)
+set(AOT_LIBRARY "${PROJECT_DIR}/build/lib/libapp.so" PARENT_SCOPE)
+
+list(APPEND FLUTTER_LIBRARY_HEADERS
+  "fl_basic_message_channel.h"
+  "fl_binary_codec.h"
+  "fl_binary_messenger.h"
+  "fl_dart_project.h"
+  "fl_engine.h"
+  "fl_json_message_codec.h"
+  "fl_json_method_codec.h"
+  "fl_message_codec.h"
+  "fl_method_call.h"
+  "fl_method_channel.h"
+  "fl_method_codec.h"
+  "fl_method_response.h"
+  "fl_plugin_registrar.h"
+  "fl_plugin_registry.h"
+  "fl_standard_message_codec.h"
+  "fl_standard_method_codec.h"
+  "fl_string_codec.h"
+  "fl_value.h"
+  "fl_view.h"
+  "flutter_linux.h"
+)
+list_prepend(FLUTTER_LIBRARY_HEADERS "${EPHEMERAL_DIR}/flutter_linux/")
+add_library(flutter INTERFACE)
+target_include_directories(flutter INTERFACE
+  "${EPHEMERAL_DIR}"
+)
+target_link_libraries(flutter INTERFACE "${FLUTTER_LIBRARY}")
+target_link_libraries(flutter INTERFACE
+  PkgConfig::GTK
+  PkgConfig::GLIB
+  PkgConfig::GIO
+)
+add_dependencies(flutter flutter_assemble)
+
+# === Flutter tool backend ===
+# _phony_ is a non-existent file to force this command to run every time,
+# since currently there's no way to get a full input/output list from the
+# flutter tool.
+add_custom_command(
+  OUTPUT ${FLUTTER_LIBRARY} ${FLUTTER_LIBRARY_HEADERS}
+    ${CMAKE_CURRENT_BINARY_DIR}/_phony_
+  COMMAND ${CMAKE_COMMAND} -E env
+    ${FLUTTER_TOOL_ENVIRONMENT}
+    "${FLUTTER_ROOT}/packages/flutter_tools/bin/tool_backend.sh"
+      ${FLUTTER_TARGET_PLATFORM} ${CMAKE_BUILD_TYPE}
+  VERBATIM
+)
+add_custom_target(flutter_assemble DEPENDS
+  "${FLUTTER_LIBRARY}"
+  ${FLUTTER_LIBRARY_HEADERS}
+)
+
+===== END: linux\flutter\CMakeLists.txt =====
+
+===== BEGIN: linux\runner\CMakeLists.txt =====
+cmake_minimum_required(VERSION 3.13)
+project(runner LANGUAGES CXX)
+
+# Define the application target. To change its name, change BINARY_NAME in the
+# top-level CMakeLists.txt, not the value here, or `flutter run` will no longer
+# work.
+#
+# Any new source files that you add to the application should be added here.
+add_executable(${BINARY_NAME}
+  "main.cc"
+  "my_application.cc"
+  "${FLUTTER_MANAGED_DIR}/generated_plugin_registrant.cc"
+)
+
+# Apply the standard set of build settings. This can be removed for applications
+# that need different build settings.
+apply_standard_settings(${BINARY_NAME})
+
+# Add preprocessor definitions for the application ID.
+add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
+
+# Add dependency libraries. Add any application-specific dependencies here.
+target_link_libraries(${BINARY_NAME} PRIVATE flutter)
+target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GTK)
+
+target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
+
+===== END: linux\runner\CMakeLists.txt =====
+
+===== BEGIN: macos\Flutter\ephemeral\flutter_export_environment.sh =====
+#!/bin/sh
+# This is a generated file; do not edit or check into version control.
+export "FLUTTER_ROOT=C:\flutter"
+export "FLUTTER_APPLICATION_PATH=C:\shome_geo"
+export "FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=C:\shome_geo\macos\Flutter\ephemeral\Packages\.packages\FlutterFramework"
+export "COCOAPODS_PARALLEL_CODE_SIGN=true"
+export "FLUTTER_BUILD_DIR=build"
+export "FLUTTER_BUILD_NAME=1.0.0"
+export "FLUTTER_BUILD_NUMBER=1"
+export "DART_OBFUSCATION=false"
+export "TRACK_WIDGET_CREATION=true"
+export "TREE_SHAKE_ICONS=false"
+export "PACKAGE_CONFIG=.dart_tool/package_config.json"
+
+===== END: macos\Flutter\ephemeral\flutter_export_environment.sh =====
+
+===== BEGIN: macos\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Package.swift =====
+// swift-tools-version: 5.9
+// The swift-tools-version declares the minimum version of Swift required to build this package.
+//
+// Generated file. Do not edit.
+//
+
+import PackageDescription
+
+let package = Package(
+    name: "FlutterGeneratedPluginSwiftPackage",
+    platforms: [
+        .macOS("10.15")
+    ],
+    products: [
+        .library(name: "FlutterGeneratedPluginSwiftPackage", type: .static, targets: ["FlutterGeneratedPluginSwiftPackage"])
+    ],
+    dependencies: [
+        
+    ],
+    targets: [
+        .target(
+            name: "FlutterGeneratedPluginSwiftPackage"
+        )
+    ]
+)
+
+===== END: macos\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Package.swift =====
+
+===== BEGIN: macos\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Sources\FlutterGeneratedPluginSwiftPackage\FlutterGeneratedPluginSwiftPackage.swift =====
+//
+// Generated file. Do not edit.
+//
+
+===== END: macos\Flutter\ephemeral\Packages\FlutterGeneratedPluginSwiftPackage\Sources\FlutterGeneratedPluginSwiftPackage\FlutterGeneratedPluginSwiftPackage.swift =====
+
+===== BEGIN: macos\Flutter\GeneratedPluginRegistrant.swift =====
+//
+//  Generated file. Do not edit.
+//
+
+import FlutterMacOS
+import Foundation
+
+import battery_plus
+import connectivity_plus
+import device_info_plus
+import flutter_secure_storage_macos
+import geolocator_apple
+import package_info_plus
+import shared_preferences_foundation
+
+func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
+  BatteryPlusMacosPlugin.register(with: registry.registrar(forPlugin: "BatteryPlusMacosPlugin"))
+  ConnectivityPlusPlugin.register(with: registry.registrar(forPlugin: "ConnectivityPlusPlugin"))
+  DeviceInfoPlusMacosPlugin.register(with: registry.registrar(forPlugin: "DeviceInfoPlusMacosPlugin"))
+  FlutterSecureStoragePlugin.register(with: registry.registrar(forPlugin: "FlutterSecureStoragePlugin"))
+  GeolocatorPlugin.register(with: registry.registrar(forPlugin: "GeolocatorPlugin"))
+  FPPPackageInfoPlusPlugin.register(with: registry.registrar(forPlugin: "FPPPackageInfoPlusPlugin"))
+  SharedPreferencesPlugin.register(with: registry.registrar(forPlugin: "SharedPreferencesPlugin"))
+}
+
+===== END: macos\Flutter\GeneratedPluginRegistrant.swift =====
+
+===== BEGIN: macos\Runner.xcodeproj\project.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>IDEDidComputeMac32BitWarning</key>
+	<true/>
+</dict>
+</plist>
+
+===== END: macos\Runner.xcodeproj\project.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist =====
+
+===== BEGIN: macos\Runner.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>IDEDidComputeMac32BitWarning</key>
+	<true/>
+</dict>
+</plist>
+
+===== END: macos\Runner.xcworkspace\xcshareddata\IDEWorkspaceChecks.plist =====
+
+===== BEGIN: macos\Runner\AppDelegate.swift =====
+import Cocoa
+import FlutterMacOS
+
+@main
+class AppDelegate: FlutterAppDelegate {
+  override func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+    return true
+  }
+
+  override func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
+    return true
+  }
+}
+
+===== END: macos\Runner\AppDelegate.swift =====
+
+===== BEGIN: macos\Runner\Assets.xcassets\AppIcon.appiconset\Contents.json =====
+{
+  "images" : [
+    {
+      "size" : "16x16",
+      "idiom" : "mac",
+      "filename" : "app_icon_16.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "16x16",
+      "idiom" : "mac",
+      "filename" : "app_icon_32.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "32x32",
+      "idiom" : "mac",
+      "filename" : "app_icon_32.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "32x32",
+      "idiom" : "mac",
+      "filename" : "app_icon_64.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "128x128",
+      "idiom" : "mac",
+      "filename" : "app_icon_128.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "128x128",
+      "idiom" : "mac",
+      "filename" : "app_icon_256.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "256x256",
+      "idiom" : "mac",
+      "filename" : "app_icon_256.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "256x256",
+      "idiom" : "mac",
+      "filename" : "app_icon_512.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "512x512",
+      "idiom" : "mac",
+      "filename" : "app_icon_512.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "512x512",
+      "idiom" : "mac",
+      "filename" : "app_icon_1024.png",
+      "scale" : "2x"
+    }
+  ],
+  "info" : {
+    "version" : 1,
+    "author" : "xcode"
+  }
+}
+
+===== END: macos\Runner\Assets.xcassets\AppIcon.appiconset\Contents.json =====
+
+===== BEGIN: macos\Runner\DebugProfile.entitlements =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+	<key>com.apple.security.network.server</key>
+	<true/>
+</dict>
+</plist>
+
+===== END: macos\Runner\DebugProfile.entitlements =====
+
+===== BEGIN: macos\Runner\Info.plist =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>$(PRODUCT_COPYRIGHT)</string>
+	<key>NSMainNibFile</key>
+	<string>MainMenu</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+</dict>
+</plist>
+
+===== END: macos\Runner\Info.plist =====
+
+===== BEGIN: macos\Runner\MainFlutterWindow.swift =====
+import Cocoa
+import FlutterMacOS
+
+class MainFlutterWindow: NSWindow {
+  override func awakeFromNib() {
+    let flutterViewController = FlutterViewController()
+    let windowFrame = self.frame
+    self.contentViewController = flutterViewController
+    self.setFrame(windowFrame, display: true)
+
+    RegisterGeneratedPlugins(registry: flutterViewController)
+
+    super.awakeFromNib()
+  }
+}
+
+===== END: macos\Runner\MainFlutterWindow.swift =====
+
+===== BEGIN: macos\Runner\Release.entitlements =====
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+</dict>
+</plist>
+
+===== END: macos\Runner\Release.entitlements =====
+
+===== BEGIN: macos\RunnerTests\RunnerTests.swift =====
+import Cocoa
+import FlutterMacOS
+import XCTest
+
+class RunnerTests: XCTestCase {
+
+  func testExample() {
+    // If you add code to the Runner application, consider adding tests here.
+    // See https://developer.apple.com/documentation/xctest for more information about using XCTest.
+  }
+
+}
+
+===== END: macos\RunnerTests\RunnerTests.swift =====
+
+===== BEGIN: pubspec.yaml =====
+name: shome_geo
+description: SHome-GEO v1.0.0 — Companion app for SHome
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  battery_plus: ^6.0.1
+  geolocator: 13.0.4
+  mqtt_client: ^10.0.0
+  connectivity_plus: ^6.1.0
+  shared_preferences: ^2.2.2
+  device_info_plus: ^10.1.0
+  package_info_plus: ^8.0.0
+  flutter_secure_storage: ^9.2.4
+  permission_handler: ^11.3.0
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.4.3
+  webdav_client: ^1.2.2
+  path_provider: ^2.1.6
+  flutter_foreground_task: ^11.0.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+===== END: pubspec.yaml =====
+
+===== BEGIN: README.md =====
+# SHome-GEO
+
+?? **Companion app for SHome**
+
+## ?? ���������������
+
+���� ����������� �������� ������������� ���.
+��������������� ���������.
+
+## ?? � ����������
+
+SHome-GEO � ���������� ���������� ��� �������� GPS-���������
+�������� � SHome (�������) ����� Mail.ru Cloud.
+
+## ?? �����������
+
+- �������� GPS-���������
+- ������ � ���� (Foreground Service)
+- ���������� ��� ������������
+- ���������� � Mail.ru Cloud
+
+## ?? ��������
+
+Free Proprietary License.
+� 2026 votsurX. All rights reserved.
+
+## ?? ��������
+
+votsurx@gmail.com
+===== END: README.md =====
+
+===== BEGIN: web\index.html =====
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="shome_geo">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>shome_geo</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
+
+===== END: web\index.html =====
+
+===== BEGIN: web\manifest.json =====
+{
+    "name": "shome_geo",
+    "short_name": "shome_geo",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0175C2",
+    "theme_color": "#0175C2",
+    "description": "A new Flutter project.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
+
+===== END: web\manifest.json =====

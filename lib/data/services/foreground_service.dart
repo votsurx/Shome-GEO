@@ -115,7 +115,7 @@ class PresenceTaskHandler extends TaskHandler {
           'companionVersion': '1.0.0',
         };
 
-        final path = 'SHome/presence/$phoneId.json';
+        final path = '/SHome/presence/$phoneId.json';
         final success = await MailruService.uploadFile(path, jsonEncode(data));
 
         if (success) {
