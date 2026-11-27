@@ -135,13 +135,7 @@ class PresenceTaskHandler extends TaskHandler {
         'ts': DateTime.now().millisecondsSinceEpoch,
       });
 
-      debugPrint('❌ Цикл heartbeat не прошёл: $_consecutiveFails');
-
       if (_consecutiveFails < _failsBeforeAway) {
-        debugPrint(
-          '⏳ Ждём ещё ${_failsBeforeAway - _consecutiveFails} '
-          'неудачных циклов перед определением ухода',
-        );
         return;
       }
 
