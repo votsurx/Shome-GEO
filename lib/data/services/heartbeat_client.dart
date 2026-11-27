@@ -44,46 +44,61 @@ class HeartbeatClient {
       return false;
     }
 
-    try {
-      final envelope = await _pairingCrypto.sealJson(
-        phoneId: id,
-        purpose: 'heartbeat',
-        payload: {
-          'phoneId': id,
-          'phoneName': phoneName,
-          'status': 'home',
-          'battery': battery,
-          'ts': DateTime.now().toUtc().millisecondsSinceEpoch,
-        },
-      );
+    final uri = _heartbeatUri(host);
+    const attempts = 3;
+    const timeout = Duration(seconds: 3);
+    const retryDelay = Duration(seconds: 2);
 
-      final response = await _httpClient
-          .post(
-        _heartbeatUri(host),
-        headers: const {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: envelope,
-      )
-          .timeout(const Duration(seconds: 3));
+    for (var attempt = 1; attempt <= attempts; attempt++) {
+      try {
+        // Каждой попытке выдаётся новый nonce и counter.
+        final envelope = await _pairingCrypto.sealJson(
+          phoneId: id,
+          purpose: 'heartbeat',
+          payload: {
+            'phoneId': id,
+            'phoneName': phoneName,
+            'status': 'home',
+            'battery': battery,
+            'ts': DateTime.now().toUtc().millisecondsSinceEpoch,
+          },
+        );
 
-      if (response.statusCode == 200) {
-        debugPrint('💓 Зашифрованный heartbeat принят SHome');
-        return true;
+        final response = await _httpClient
+            .post(
+          uri,
+          headers: const {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: envelope,
+        )
+            .timeout(timeout);
+
+        if (response.statusCode == 200) {
+          debugPrint('💓 Зашифрованный heartbeat принят SHome '
+              '(попытка $attempt/$attempts)');
+          return true;
+        }
+
+        debugPrint(
+          '❌ Heartbeat отклонён: HTTP ${response.statusCode} '
+              '(попытка $attempt/$attempts)',
+        );
+      } on StateError catch (error) {
+        debugPrint('❌ Heartbeat не отправлен: $error');
+        return false;
+      } catch (error) {
+        debugPrint('💔 Heartbeat: ошибка попытки $attempt/$attempts: $error');
       }
 
-      debugPrint(
-        '❌ Heartbeat отклонён сервером: HTTP ${response.statusCode}',
-      );
-      return false;
-    } on StateError catch (error) {
-      debugPrint('❌ Heartbeat не отправлен: $error');
-      return false;
-    } catch (error) {
-      debugPrint('💔 Ошибка heartbeat: $error');
-      return false;
+      if (attempt < attempts) {
+        await Future<void>.delayed(retryDelay);
+      }
     }
+
+    debugPrint('💔 Heartbeat: все $attempts попытки в цикле провалились');
+    return false;
   }
 
   Uri _heartbeatUri(String host) {

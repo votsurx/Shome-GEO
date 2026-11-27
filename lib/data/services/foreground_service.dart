@@ -15,7 +15,7 @@ void startCallback() {
 
 /// Обрабатывает heartbeat и отправку GPS через Mail.ru WebDAV.
 class PresenceTaskHandler extends TaskHandler {
-  static const int _failsBeforeAway = 3;
+  static const int _failsBeforeAway = 1;
 
   int _consecutiveFails = 0;
   HeartbeatClient? _client;
@@ -25,8 +25,10 @@ class PresenceTaskHandler extends TaskHandler {
 
   @override
   Future<void> onStart(DateTime timestamp, TaskStarter starter) async {
-    await _refreshHeartbeatClient();
     debugPrint('🚀 PresenceTaskHandler запущен');
+
+    // Не ждём первого таймера: сразу выполняем проверку heartbeat.
+    await onRepeatEvent(timestamp);
   }
 
   /// Перечитывает параметры связки из Secure Storage.
