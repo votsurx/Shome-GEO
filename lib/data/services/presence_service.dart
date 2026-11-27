@@ -50,8 +50,8 @@ class PresenceService {
     _lastSentAge = await LocationService.getLastSentAge();
   }
 
-  void stop() {
-    ForegroundServiceManager.stop();
+  Future<void> stop() async {
+    await ForegroundServiceManager.stop();
     _running = false;
     debugPrint('⏹ PresenceService остановлен');
   }

@@ -9,7 +9,7 @@ class GeoSettings {
   final bool enabled;
 
   GeoSettings({
-    this.shomeHost = '172.50.0.100',
+    this.shomeHost = '192.168.1.100',
     this.phoneId = '',
     this.phoneName = '',
     this.homeSsid = '',

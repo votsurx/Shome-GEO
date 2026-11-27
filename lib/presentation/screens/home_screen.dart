@@ -47,26 +47,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     // Автозапуск сервиса
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final isRunning = await ForegroundServiceManager.isRunning();
-      debugPrint('🔧 Сервис запущен: $isRunning');
+      await ref.read(geoSettingsProvider.notifier).ready;
+      if (!mounted) return;
 
-      if (!isRunning) {
-        final settings = ref.read(geoSettingsProvider);
-        if (settings.enabled) {
-          debugPrint('⚠️ Сервис не запущен, выключаю ползунок');
-          ref.read(geoSettingsProvider.notifier).update(
-            settings.copyWith(enabled: false),
-          );
+      final settings = ref.read(geoSettingsProvider);
+      final isRunning = await ForegroundServiceManager.isRunning();
+
+      debugPrint(
+        'SERVICE START CHECK: '
+            'enabled=${settings.enabled}, '
+            'configured=${settings.isConfigured}, '
+            'running=$isRunning',
+      );
+
+      if (settings.enabled && settings.isConfigured) {
+        if (!isRunning) {
+          await _presence.start();
         }
-      } else {
-        // Если сервис запущен, но ползунок выключен — включаем
-        final settings = ref.read(geoSettingsProvider);
-        if (!settings.enabled) {
-          ref.read(geoSettingsProvider.notifier).update(
-            settings.copyWith(enabled: true),
-          );
-        }
-        _presence.start();
+      } else if (isRunning) {
+        await _presence.stop();
       }
     });
   }

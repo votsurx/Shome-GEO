@@ -1,0 +1,1212 @@
+PROJECT: C:\shome_geo
+
+===== BEGIN: lib\data\services\heartbeat_client.dart =====
+import 'dart:async';
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+
+/// Клиент для отправки heartbeat в SHome.
+class HeartbeatClient {
+  final String shomeHost;
+  final int port;
+  final String phoneId;
+  final String phoneName;
+
+  HeartbeatClient({
+    required this.shomeHost,
+    this.port = 7777,
+    required this.phoneId,
+    required this.phoneName,
+  });
+
+  /// Отправляет heartbeat. Возвращает true если SHome доступен.
+  /// 3 попытки с интервалом 2 сек внутри одного вызова.
+  Future<bool> sendHeartbeat({
+    required int battery,
+    String? ssid,
+  }) async {
+    const attempts = 3;
+    const retryDelay = Duration(seconds: 2);
+    const timeout = Duration(seconds: 3);
+
+    final url = Uri.parse(
+      'http://$shomeHost:$port/heartbeat?phoneId=$phoneId',
+    );
+
+    for (var i = 0; i < attempts; i++) {
+      try {
+        final response = await http.post(
+          url,
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'phoneId': phoneId,
+            'phoneName': phoneName,
+            'status': 'home',
+            'battery': battery,
+            'ssid': ssid,
+          }),
+        ).timeout(timeout);
+
+        if (response.statusCode == 200) {
+          debugPrint('💓 Heartbeat OK (попытка ${i + 1})');
+          return true;
+        }
+      } catch (e) {
+        debugPrint('💔 Heartbeat FAIL ${i + 1}/$attempts: $e');
+        if (i < attempts - 1) {
+          await Future.delayed(retryDelay);
+        }
+      }
+    }
+
+    debugPrint('💔 Heartbeat: все $attempts попытки провалились');
+    return false;
+  }
+
+  /// Простая проверка /ping (без body).
+  Future<bool> ping() async {
+    try {
+      final response = await http.get(
+        Uri.parse('http://$shomeHost:$port/ping'),
+      ).timeout(const Duration(seconds: 2));
+      return response.statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
+}
+===== END: lib\data\services\heartbeat_client.dart =====
+
+===== BEGIN: lib\data\services\foreground_service.dart =====
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'heartbeat_client.dart';
+import 'mailru_service.dart';
+import 'secure_credentials.dart';
+
+/// Точка входа фонового сервиса.
+@pragma('vm:entry-point')
+void startCallback() {
+  FlutterForegroundTask.setTaskHandler(PresenceTaskHandler());
+}
+
+/// Обрабатывает heartbeat и отправку GPS через Mail.ru WebDAV.
+class PresenceTaskHandler extends TaskHandler {
+  static const int _failsBeforeAway = 3;
+
+  int _consecutiveFails = 0;
+  HeartbeatClient? _client;
+  String? _clientConfigFingerprint;
+  bool _cycleRunning = false;
+
+  @override
+  Future<void> onStart(DateTime timestamp, TaskStarter starter) async {
+    await _refreshHeartbeatClient();
+    debugPrint('🚀 PresenceTaskHandler запущен');
+  }
+
+  /// Перечитывает параметры связки из Secure Storage.
+  /// Это также подхватывает изменения настроек без перезапуска сервиса.
+  Future<bool> _refreshHeartbeatClient() async {
+    final host =
+    (await SecureCredentials.read(SecureCredentials.shomeHostKey) ?? '')
+        .trim();
+    final phoneId =
+    (await SecureCredentials.read(SecureCredentials.phoneIdKey) ?? '')
+        .trim();
+    final phoneName =
+    (await SecureCredentials.read(SecureCredentials.phoneNameKey) ??
+        'Телефон')
+        .trim();
+
+    if (host.isEmpty || phoneId.isEmpty) {
+      _client = null;
+      _clientConfigFingerprint = null;
+      debugPrint(
+        '❌ Heartbeat не настроен: отсутствует IP SHome или Phone ID',
+      );
+      return false;
+    }
+
+    final fingerprint = '$host|$phoneId|$phoneName';
+
+    if (_client == null || _clientConfigFingerprint != fingerprint) {
+      _client = HeartbeatClient(
+        shomeHost: host,
+        phoneId: phoneId,
+        phoneName: phoneName.isEmpty ? 'Телефон' : phoneName,
+      );
+      _clientConfigFingerprint = fingerprint;
+      debugPrint('🔧 Heartbeat настроен для Phone ID=$phoneId, SHome=$host');
+    }
+
+    return true;
+  }
+
+  @override
+  Future<void> onRepeatEvent(DateTime timestamp) async {
+    if (_cycleRunning) {
+      debugPrint('⏭ Предыдущий цикл ещё выполняется — пропускаем запуск');
+      return;
+    }
+    _cycleRunning = true;
+    try {
+      final enabledValue =
+      await SecureCredentials.read(SecureCredentials.enabledKey);
+
+      if (enabledValue != 'true') {
+        debugPrint('⏸ Отслеживание выключено — цикл пропущен');
+        return;
+      }
+
+      final prefs = await SharedPreferences.getInstance();
+
+      // Если настройки не заданы, не считаем это уходом из дома
+      // и не запускаем GPS/WebDAV.
+      final configured = await _refreshHeartbeatClient();
+      final client = _client;
+
+      if (!configured || client == null) return;
+
+      final battery = await _getBattery();
+      final heartbeatOk = await client.sendHeartbeat(battery: battery);
+
+      if (heartbeatOk) {
+        _consecutiveFails = 0;
+
+        final now = DateTime.now().millisecondsSinceEpoch;
+        await prefs.setInt('last_home_ts', now);
+        await prefs.setBool('is_via_wifi', true);
+
+        FlutterForegroundTask.sendDataToMain({
+          'event': 'heartbeat_ok',
+          'ts': now,
+        });
+
+        debugPrint('🏠 Heartbeat подтверждён SHome');
+        return;
+      }
+
+      _consecutiveFails++;
+      await prefs.setBool('is_via_wifi', false);
+
+      FlutterForegroundTask.sendDataToMain({
+        'event': 'heartbeat_fail',
+        'fails': _consecutiveFails,
+        'ts': DateTime.now().millisecondsSinceEpoch,
+      });
+
+      debugPrint('❌ Цикл heartbeat не прошёл: $_consecutiveFails');
+
+      if (_consecutiveFails < _failsBeforeAway) {
+        debugPrint(
+          '⏳ Ждём ещё ${_failsBeforeAway - _consecutiveFails} '
+              'неудачных циклов перед определением ухода',
+        );
+        return;
+      }
+
+      debugPrint('🚶 SHome недоступен — получаем GPS');
+
+      final position = await _getPosition();
+      if (position == null) {
+        debugPrint('❌ GPS не получен — Presence-запись не загружаем');
+        return;
+      }
+
+      final mailruLogin =
+      (await SecureCredentials.readMailruLogin() ?? '').trim();
+      final mailruPassword =
+          await SecureCredentials.readMailruPassword() ?? '';
+      final phoneId =
+      (await SecureCredentials.read(SecureCredentials.phoneIdKey) ?? '')
+          .trim();
+
+      if (mailruLogin.isEmpty || mailruPassword.isEmpty) {
+        debugPrint('❌ Не настроены учётные данные Mail.ru Cloud');
+        return;
+      }
+
+      if (phoneId.isEmpty) {
+        debugPrint('❌ Не задан Phone ID — Presence-запись не загружаем');
+        return;
+      }
+
+      final connected = await MailruService.ensureConnected(
+        login: mailruLogin,
+        password: mailruPassword,
+      );
+
+      if (!connected) {
+        debugPrint('❌ Не удалось подключиться к Mail.ru Cloud');
+        return;
+      }
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      final record = <String, Object?>{
+        'phoneId': phoneId,
+        'status': 'away',
+        'lat': position.latitude,
+        'lng': position.longitude,
+        'accuracy': position.accuracy,
+        'battery': battery,
+        'ts': now,
+        'companionVersion': '1.0.0',
+      };
+
+      final path = '/SHome/presence/$phoneId.json';
+      final uploaded = await MailruService.uploadFile(
+        path,
+        jsonEncode(record),
+      );
+
+      if (!uploaded) {
+        debugPrint('❌ Presence-запись не загружена');
+        return;
+      }
+
+      await prefs.setInt('last_gps_sent', now);
+
+      FlutterForegroundTask.sendDataToMain({
+        'event': 'gps_sent',
+        'ts': now,
+      });
+
+      debugPrint('✅ Presence-запись загружена в Mail.ru Cloud');
+    } catch (error, stackTrace) {
+      debugPrint('❌ PresenceTaskHandler.onRepeatEvent: $error');
+      debugPrint('$stackTrace');
+    } finally {
+      _cycleRunning = false;
+    }
+  }
+
+  Future<Position?> _getPosition() async {
+    try {
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        debugPrint('❌ Служба геолокации Android выключена');
+        return null;
+      }
+
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        debugPrint('❌ Нет разрешения на получение GPS');
+        return null;
+      }
+
+      return await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 30),
+        ),
+      );
+    } catch (error) {
+      debugPrint('❌ Ошибка получения GPS: $error');
+      return null;
+    }
+  }
+
+  Future<int> _getBattery() async {
+    // Пока battery_plus не подключён к этому коду.
+    return 0;
+  }
+
+  @override
+  Future<void> onDestroy(DateTime timestamp, bool isTimeout) async {
+    debugPrint('🛑 Foreground service остановлен');
+  }
+
+  @override
+  void onReceiveData(Object data) {}
+
+  @override
+  void onNotificationPressed() {
+    FlutterForegroundTask.launchApp();
+  }
+
+  @override
+  void onNotificationDismissed() {}
+}
+
+/// Менеджер foreground service.
+class ForegroundServiceManager {
+  static int _intervalMs = 30000;
+  static const int minIntervalMs = 1000;
+  static const int maxIntervalMs = 300000;
+
+  static Future<void> init({int intervalMs = 30000}) async {
+  _intervalMs = intervalMs
+  .clamp(minIntervalMs, maxIntervalMs)
+  .toInt();
+
+    FlutterForegroundTask.init(
+      androidNotificationOptions: AndroidNotificationOptions(
+        channelId: 'shome_geo_service',
+        channelName: 'SHome-GEO',
+        channelDescription: 'Отправка координат в SHome',
+        channelImportance: NotificationChannelImportance.LOW,
+        priority: NotificationPriority.LOW,
+      ),
+      iosNotificationOptions: const IOSNotificationOptions(
+        showNotification: true,
+        playSound: false,
+      ),
+      foregroundTaskOptions: ForegroundTaskOptions(
+        eventAction: ForegroundTaskEventAction.repeat(_intervalMs),
+        autoRunOnBoot: true,
+        autoRunOnMyPackageReplaced: true,
+        allowWakeLock: true,
+        allowWifiLock: true,
+      ),
+    );
+
+    debugPrint(
+      '🔧 ForegroundServiceManager.init: interval=$_intervalMs ms',
+    );
+  }
+
+  static Future<bool> start() async {
+    final permission =
+    await FlutterForegroundTask.checkNotificationPermission();
+
+    if (permission != NotificationPermission.granted) {
+      await FlutterForegroundTask.requestNotificationPermission();
+    }
+
+    if (await FlutterForegroundTask.isRunningService) {
+      debugPrint('ℹ️ Foreground service уже запущен');
+      return true;
+    }
+
+    await FlutterForegroundTask.startService(
+      notificationTitle: 'SHome-GEO активно',
+      notificationText: 'Фоновое отслеживание включено',
+      callback: startCallback,
+      serviceTypes: [ForegroundServiceTypes.location],
+    );
+
+    debugPrint('✅ Foreground service запущен');
+    return true;
+  }
+
+  static Future<void> stop() async {
+    await FlutterForegroundTask.stopService();
+    debugPrint('⏹ Foreground service остановлен');
+  }
+
+  static Future<void> restart({required int intervalMs}) async {
+    debugPrint('🔄 Перезапуск сервиса с интервалом $intervalMs мс');
+    await stop();
+    await init(intervalMs: intervalMs);
+    await start();
+  }
+
+  static Future<bool> isRunning() async {
+    return FlutterForegroundTask.isRunningService;
+  }
+}
+===== END: lib\data\services\foreground_service.dart =====
+
+===== BEGIN: lib\data\services\secure_credentials.dart =====
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class SecureCredentials {
+  SecureCredentials._();
+
+  static const FlutterSecureStorage _storage = FlutterSecureStorage();
+
+  static const String shomeHostKey = 'geo_shome_host';
+  static const String phoneIdKey = 'geo_phone_id';
+  static const String phoneNameKey = 'geo_phone_name';
+  static const String homeSsidKey = 'geo_home_ssid';
+  static const String updateIntervalKey = 'geo_update_interval';
+  static const String enabledKey = 'geo_enabled';
+  static const String mailruLoginKey = 'geo_mailru_login';
+  static const String mailruPasswordKey = 'geo_mailru_password';
+
+  static Future<String?> read(String key) {
+    return _storage.read(key: key);
+  }
+
+  static Future<void> write(String key, String value) async {
+    await _storage.write(key: key, value: value);
+  }
+
+  static Future<void> delete(String key) async {
+    await _storage.delete(key: key);
+  }
+
+  static Future<String?> readMailruLogin() => read(mailruLoginKey);
+
+  static Future<String?> readMailruPassword() => read(mailruPasswordKey);
+
+  /// Сохраняет все настройки Companion в Secure Storage.
+  static Future<void> writeSettings({
+    required String shomeHost,
+    required String phoneId,
+    required String phoneName,
+    required String homeSsid,
+    required int updateIntervalSec,
+    required bool enabled,
+    required String mailruLogin,
+    required String mailruPassword,
+  }) async {
+    await write(shomeHostKey, shomeHost);
+    await write(phoneIdKey, phoneId);
+    await write(phoneNameKey, phoneName);
+    await write(homeSsidKey, homeSsid);
+    await write(updateIntervalKey, updateIntervalSec.toString());
+    await write(enabledKey, enabled.toString());
+
+    await _writeOrDelete(mailruLoginKey, mailruLogin.trim());
+    await _writeOrDelete(mailruPasswordKey, mailruPassword);
+  }
+
+  /// Переносит прежние настройки из SharedPreferences.
+  ///
+  /// Если настройка уже есть в Secure Storage, она сохраняется.
+  /// Старое значение удаляется только после успешной проверки/записи.
+  static Future<void> migrateLegacySettings(
+      SharedPreferences prefs,
+      ) async {
+    await _migrateString(
+      prefs: prefs,
+      oldKey: 'shome_host',
+      secureKey: shomeHostKey,
+    );
+    await _migrateString(
+      prefs: prefs,
+      oldKey: 'phone_id',
+      secureKey: phoneIdKey,
+    );
+    await _migrateString(
+      prefs: prefs,
+      oldKey: 'phone_name',
+      secureKey: phoneNameKey,
+    );
+    await _migrateString(
+      prefs: prefs,
+      oldKey: 'home_ssid',
+      secureKey: homeSsidKey,
+    );
+    await _migrateInt(
+      prefs: prefs,
+      oldKey: 'update_interval',
+      secureKey: updateIntervalKey,
+    );
+    await _migrateBool(
+      prefs: prefs,
+      oldKey: 'enabled',
+      secureKey: enabledKey,
+    );
+    await _migrateString(
+      prefs: prefs,
+      oldKey: 'mailru_login',
+      secureKey: mailruLoginKey,
+    );
+    await _migrateString(
+      prefs: prefs,
+      oldKey: 'mailru_password',
+      secureKey: mailruPasswordKey,
+    );
+
+    // Удаляем остатки удалённого облачного MQTT.
+    await prefs.remove('cloud_mqtt_host');
+    await prefs.remove('cloud_mqtt_port');
+    await prefs.remove('cloud_mqtt_user');
+    await prefs.remove('cloud_mqtt_password');
+  }
+
+  static Future<void> _migrateString({
+    required SharedPreferences prefs,
+    required String oldKey,
+    required String secureKey,
+  }) async {
+    if (!prefs.containsKey(oldKey)) return;
+
+    final oldValue = prefs.getString(oldKey);
+    final currentValue = await read(secureKey);
+
+    if ((currentValue == null || currentValue.isEmpty) &&
+        oldValue != null &&
+        oldValue.isNotEmpty) {
+      await write(secureKey, oldValue);
+    }
+
+    await prefs.remove(oldKey);
+  }
+
+  static Future<void> _migrateInt({
+    required SharedPreferences prefs,
+    required String oldKey,
+    required String secureKey,
+  }) async {
+    if (!prefs.containsKey(oldKey)) return;
+
+    final oldValue = prefs.getInt(oldKey);
+    final currentValue = await read(secureKey);
+
+    if ((currentValue == null || currentValue.isEmpty) &&
+        oldValue != null) {
+      await write(secureKey, oldValue.toString());
+    }
+
+    await prefs.remove(oldKey);
+  }
+
+  static Future<void> _migrateBool({
+    required SharedPreferences prefs,
+    required String oldKey,
+    required String secureKey,
+  }) async {
+    if (!prefs.containsKey(oldKey)) return;
+
+    final oldValue = prefs.getBool(oldKey);
+    final currentValue = await read(secureKey);
+
+    if ((currentValue == null || currentValue.isEmpty) &&
+        oldValue != null) {
+      await write(secureKey, oldValue.toString());
+    }
+
+    await prefs.remove(oldKey);
+  }
+
+  static Future<void> _writeOrDelete(String key, String value) async {
+    if (value.isEmpty) {
+      await delete(key);
+    } else {
+      await write(key, value);
+    }
+  }
+}
+===== END: lib\data\services\secure_credentials.dart =====
+
+===== BEGIN: lib\application\models\geo_settings.dart =====
+class GeoSettings {
+  final String shomeHost;
+  final String phoneId;
+  final String phoneName;
+  final String homeSsid;
+  final String mailruLogin;
+  final String mailruPassword;
+  final int updateIntervalSec;
+  final bool enabled;
+
+  GeoSettings({
+    this.shomeHost = '192.168.1.100',
+    this.phoneId = '',
+    this.phoneName = '',
+    this.homeSsid = '',
+    this.mailruLogin = '',
+    this.mailruPassword = '',
+    this.updateIntervalSec = 30,
+    this.enabled = true,
+  });
+
+  bool get isConfigured => phoneId.isNotEmpty;
+
+  GeoSettings copyWith({
+    String? shomeHost,
+    String? phoneId,
+    String? phoneName,
+    String? homeSsid,
+    String? mailruLogin,
+    String? mailruPassword,
+    int? updateIntervalSec,
+    bool? enabled,
+  }) {
+    return GeoSettings(
+      shomeHost: shomeHost ?? this.shomeHost,
+      phoneId: phoneId ?? this.phoneId,
+      phoneName: phoneName ?? this.phoneName,
+      homeSsid: homeSsid ?? this.homeSsid,
+      mailruLogin: mailruLogin ?? this.mailruLogin,
+      mailruPassword: mailruPassword ?? this.mailruPassword,
+      updateIntervalSec: updateIntervalSec ?? this.updateIntervalSec,
+      enabled: enabled ?? this.enabled,
+    );
+  }
+}
+
+===== END: lib\application\models\geo_settings.dart =====
+
+===== BEGIN: lib\application\state\geo_settings_provider.dart =====
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../data/services/secure_credentials.dart';
+import '../models/geo_settings.dart';
+
+final geoSettingsProvider =
+NotifierProvider<GeoSettingsNotifier, GeoSettings>(
+  GeoSettingsNotifier.new,
+);
+
+class GeoSettingsNotifier extends Notifier<GeoSettings> {
+  int _loadGeneration = 0;
+
+  late Future<void> _ready;
+
+  Future<void> get ready => _ready;
+
+  @override
+  GeoSettings build() {
+    final generation = ++_loadGeneration;
+    _ready = _load(generation);
+    return GeoSettings();
+  }
+
+  Future<void> _load(int generation) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      // Миграция старых настроек, включая Phone ID, имя и Mail.ru credentials.
+      await SecureCredentials.migrateLegacySettings(prefs);
+
+      final storedHost = await SecureCredentials.read(
+        SecureCredentials.shomeHostKey,
+      );
+      final storedPhoneId = await SecureCredentials.read(
+        SecureCredentials.phoneIdKey,
+      );
+      final storedPhoneName = await SecureCredentials.read(
+        SecureCredentials.phoneNameKey,
+      );
+      final storedHomeSsid = await SecureCredentials.read(
+        SecureCredentials.homeSsidKey,
+      );
+      final storedInterval = await SecureCredentials.read(
+        SecureCredentials.updateIntervalKey,
+      );
+      final storedEnabled = await SecureCredentials.read(
+        SecureCredentials.enabledKey,
+      );
+      final mailruLogin = await SecureCredentials.readMailruLogin();
+      final mailruPassword = await SecureCredentials.readMailruPassword();
+
+      debugPrint(
+        'SECURE SETTINGS READ: '
+            'phoneIdPresent=${(storedPhoneId ?? '').isNotEmpty}, '
+            'phoneNamePresent=${(storedPhoneName ?? '').isNotEmpty}, '
+            'enabled=${storedEnabled == 'true'}, '
+            'interval=${int.tryParse(storedInterval ?? '')}',
+      );
+
+      // Не затираем более новые значения поздно завершившейся загрузкой.
+      if (generation != _loadGeneration) return;
+
+      state = GeoSettings(
+        shomeHost: storedHost ?? '192.168.1.100',
+        phoneId: storedPhoneId ?? '',
+        phoneName: storedPhoneName ?? '',
+        homeSsid: storedHomeSsid ?? '',
+        updateIntervalSec: int.tryParse(storedInterval ?? '') ?? 60,
+        enabled: storedEnabled == 'true',
+        mailruLogin: mailruLogin ?? '',
+        mailruPassword: mailruPassword ?? '',
+      );
+
+      debugPrint(
+        'GEO SETTINGS LOAD: '
+            'phoneIdPresent=${(storedPhoneId ?? '').isNotEmpty}, '
+            'phoneNamePresent=${(storedPhoneName ?? '').isNotEmpty}, '
+            'enabled=${storedEnabled == 'true'}',
+      );
+    } catch (error, stackTrace) {
+      debugPrint('Не удалось загрузить настройки SHome-GEO: $error');
+      debugPrint('$stackTrace');
+    }
+  }
+
+  Future<void> update(GeoSettings settings) async {
+    // Инвалидируем незавершённую первоначальную загрузку до первого await.
+    ++_loadGeneration;
+
+    // Сначала сохраняем настройки в Secure Storage.
+    await SecureCredentials.writeSettings(
+      shomeHost: settings.shomeHost,
+      phoneId: settings.phoneId,
+      phoneName: settings.phoneName,
+      homeSsid: settings.homeSsid,
+      updateIntervalSec: settings.updateIntervalSec,
+      enabled: settings.enabled,
+      mailruLogin: settings.mailruLogin,
+      mailruPassword: settings.mailruPassword,
+    );
+
+    debugPrint(
+      'SECURE SETTINGS WRITE: '
+          'phoneIdPresent=${settings.phoneId.isNotEmpty}, '
+          'phoneNamePresent=${settings.phoneName.isNotEmpty}, '
+          'enabled=${settings.enabled}, '
+          'interval=${settings.updateIntervalSec}',
+    );
+
+    // Удаляем прежние копии из SharedPreferences и синхронизируемый ими кэш.
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('shome_host');
+    await prefs.remove('phone_id');
+    await prefs.remove('phone_name');
+    await prefs.remove('home_ssid');
+    await prefs.remove('update_interval');
+    await prefs.remove('enabled');
+    await prefs.remove('mailru_login');
+    await prefs.remove('mailru_password');
+
+    // Сохраняем состояние только после успешной записи.
+    state = settings;
+  }
+
+  /// Перечитывает настройки из Secure Storage.
+  Future<void> reload() async {
+    final generation = ++_loadGeneration;
+    await _load(generation);
+  }
+}
+===== END: lib\application\state\geo_settings_provider.dart =====
+
+===== BEGIN: lib\presentation\screens\settings_screen.dart =====
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../application/models/geo_settings.dart';
+import '../../application/state/geo_settings_provider.dart';
+import '../../data/services/foreground_service.dart';
+
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(geoSettingsProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Настройки')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          // ─── Включение ───
+          SwitchListTile(
+            title: const Text('Включить отслеживание'),
+            subtitle: const Text('Автоматически отправлять координаты'),
+            value: settings.enabled,
+            onChanged: (val) {
+              debugPrint('💾 Ползунок: enabled=$val');
+              ref
+                  .read(geoSettingsProvider.notifier)
+                  .update(settings.copyWith(enabled: val));
+            },
+          ),
+          const Divider(height: 32),
+
+          // ─── Связка ───
+          _buildCard(
+            context: context,
+            icon: Icons.phone_android,
+            color: Colors.blue,
+            title: 'Связка',
+            subtitle: settings.phoneId.isEmpty
+                ? 'Не настроено'
+                : '${settings.phoneName} (${settings.phoneId})',
+            onTap: () => _showPhoneDialog(context, ref, settings),
+          ),
+
+          // ─── Mail.ru ───
+          _buildCard(
+            context: context,
+            icon: Icons.cloud,
+            color: Colors.lightBlue,
+            title: 'Mail.ru Cloud',
+            subtitle: settings.mailruLogin.isEmpty
+                ? 'Не настроено'
+                : settings.mailruLogin,
+            onTap: () => _showMailruDialog(context, ref, settings),
+          ),
+
+          // ─── Локальный MQTT ───
+          _buildCard(
+            context: context,
+            icon: Icons.router,
+            color: Colors.cyan,
+            title: 'Shome (планшет)',
+            subtitle: settings.shomeHost.isEmpty
+                ? 'Не настроено'
+                : settings.shomeHost,
+            onTap: () => _showShomeHostDialog(context, ref, settings),
+          ),
+
+          // ─── Интервал ───
+          _buildCard(
+            context: context,
+            icon: Icons.timer,
+            color: Colors.orange,
+            title: 'Интервал отправки',
+            subtitle: '${settings.updateIntervalSec} сек',
+            onTap: () => _showIntervalDialog(context, ref, settings),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCard({
+    required BuildContext context,
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: Icon(icon, color: color, size: 32),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+      ),
+    );
+  }
+
+  // ─── ДИАЛОГИ ───
+
+  Future<void> _showPhoneDialog(
+      BuildContext context,
+      WidgetRef ref,
+      GeoSettings settings,
+      ) {
+    return showDialog<void>(
+      context: context,
+      builder: (_) => _PhoneDialog(
+        initialId: settings.phoneId,
+        initialName: settings.phoneName,
+        onSave: (phoneId, phoneName) async {
+          await ref.read(geoSettingsProvider.notifier).update(
+            settings.copyWith(
+              phoneId: phoneId,
+              phoneName: phoneName,
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  void _showMailruDialog(
+      BuildContext context, WidgetRef ref, GeoSettings settings) {
+    final loginCtrl = TextEditingController(text: settings.mailruLogin);
+    final passCtrl = TextEditingController(text: settings.mailruPassword);
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Mail.ru Cloud'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: loginCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Логин',
+                hintText: 'user@mail.ru',
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: passCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Пароль для внешних приложений',
+              ),
+              obscureText: true,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Отмена'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              ref.read(geoSettingsProvider.notifier).update(
+                    settings.copyWith(
+                      mailruLogin: loginCtrl.text.trim(),
+                      mailruPassword: passCtrl.text,
+                    ),
+                  );
+              Navigator.pop(ctx);
+            },
+            child: const Text('Сохранить'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showShomeHostDialog(
+      BuildContext context, WidgetRef ref, GeoSettings settings) {
+    final ctrl = TextEditingController(text: settings.shomeHost);
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Shome (планшет)'),
+        content: TextField(
+          controller: ctrl,
+          decoration: const InputDecoration(
+            labelText: 'IP адрес',
+            hintText: '192.168.1.100',
+          ),
+          keyboardType: TextInputType.number,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Отмена'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              ref.read(geoSettingsProvider.notifier).update(
+                    settings.copyWith(shomeHost: ctrl.text.trim()),
+                  );
+              Navigator.pop(ctx);
+            },
+            child: const Text('Сохранить'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showIntervalDialog(
+      BuildContext context, WidgetRef ref, GeoSettings settings) {
+    final ctrl =
+        TextEditingController(text: settings.updateIntervalSec.toString());
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) {
+          final interval = int.tryParse(ctrl.text) ?? 0;
+          final isValid = interval >= 1 && interval <= 300;
+
+          return AlertDialog(
+            title: const Text('Интервал отправки'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: ctrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Секунды',
+                    helperText: 'от 1 до 300 секунд',
+                  ),
+                  keyboardType: TextInputType.number,
+                  onChanged: (val) {
+                    setDialogState(() {});
+                  },
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Отмена'),
+              ),
+              ElevatedButton(
+                onPressed: !isValid
+                    ? null
+                    : () async {
+                        // Сохраняем настройки
+                        await ref.read(geoSettingsProvider.notifier).update(
+                              settings.copyWith(updateIntervalSec: interval),
+                            );
+
+                        // Перезапускаем сервис, если он запущен
+                        if (await ForegroundServiceManager.isRunning()) {
+                          debugPrint('🔄 Перезапуск сервиса');
+                          await ForegroundServiceManager.restart(
+                            intervalMs: interval * 1000,
+                          );
+                        }
+
+                        if (!context.mounted) return;
+                        Navigator.pop(ctx);
+                      },
+                child: const Text('Сохранить'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _PhoneDialog extends StatefulWidget {
+  const _PhoneDialog({
+    required this.initialId,
+    required this.initialName,
+    required this.onSave,
+  });
+
+  final String initialId;
+  final String initialName;
+  final Future<void> Function(String phoneId, String phoneName) onSave;
+
+  @override
+  State<_PhoneDialog> createState() => _PhoneDialogState();
+}
+
+class _PhoneDialogState extends State<_PhoneDialog> {
+  late final TextEditingController _idController;
+  late final TextEditingController _nameController;
+
+  bool _saving = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _idController = TextEditingController(text: widget.initialId);
+    _nameController = TextEditingController(text: widget.initialName);
+  }
+
+  @override
+  void dispose() {
+    _idController.dispose();
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final phoneId = _idController.text.trim();
+    final phoneName = _nameController.text.trim();
+
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+
+    try {
+      await widget.onSave(phoneId, phoneName);
+      if (!mounted) return;
+      Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _error = 'Не удалось сохранить настройки: $error';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      scrollable: true,
+      title: const Text('Связка'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _idController,
+              enabled: !_saving,
+              decoration: const InputDecoration(
+                labelText: 'Phone ID',
+                hintText: 'phone_1',
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _nameController,
+              enabled: !_saving,
+              decoration: const InputDecoration(
+                labelText: 'Название',
+                hintText: 'Мой телефон',
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.of(context).pop(),
+          child: const Text('Отмена'),
+        ),
+        ElevatedButton(
+          onPressed: _saving ? null : _save,
+          child: _saving
+              ? const SizedBox(
+            width: 18,
+            height: 18,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+              : const Text('Сохранить'),
+        ),
+      ],
+    );
+  }
+}
+
+===== END: lib\presentation\screens\settings_screen.dart =====
+
+===== BEGIN: pubspec.yaml =====
+name: shome_geo
+description: SHome-GEO v1.0.0 — Companion app for SHome
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  battery_plus: ^6.0.1
+  geolocator: 13.0.4
+  mqtt_client: ^10.0.0
+  connectivity_plus: ^6.1.0
+  shared_preferences: ^2.2.2
+  device_info_plus: ^10.1.0
+  package_info_plus: ^8.0.0
+  flutter_secure_storage: ^9.2.4
+  permission_handler: ^11.3.0
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.4.3
+  webdav_client: ^1.2.2
+  path_provider: ^2.1.6
+  flutter_foreground_task: ^11.0.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+===== END: pubspec.yaml =====
+

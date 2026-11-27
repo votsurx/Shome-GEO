@@ -2362,7 +2362,6 @@ class SettingsScreen extends ConsumerWidget {
           ),
           ElevatedButton(
             onPressed: () {
-              debugPrint('💾 Mail.ru логин: ${loginCtrl.text.trim()}');
               ref.read(geoSettingsProvider.notifier).update(
                 settings.copyWith(
                   mailruLogin: loginCtrl.text.trim(),
@@ -2494,7 +2493,7 @@ class SettingsScreen extends ConsumerWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) {
           final interval = int.tryParse(ctrl.text) ?? 0;
-          final isValid = interval >= 60;
+          final isValid = interval >= 1 && interval <= 300;
 
           return AlertDialog(
             title: const Text('Интервал отправки'),
@@ -2505,8 +2504,7 @@ class SettingsScreen extends ConsumerWidget {
                   controller: ctrl,
                   decoration: const InputDecoration(
                     labelText: 'Секунды',
-                    hintText: '60',
-                    helperText: 'Минимум 60 секунд',
+                    helperText: 'От 1 до 300 секунд',
                   ),
                   keyboardType: TextInputType.number,
                   onChanged: (val) {

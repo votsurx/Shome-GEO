@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'data/services/foreground_service.dart';
+import 'data/services/secure_credentials.dart';
 import 'presentation/screens/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Читаем интервал из настроек
-  final prefs = await SharedPreferences.getInstance();
-  final intervalSec = prefs.getInt('update_interval') ?? 60;
-  final safeInterval = intervalSec < 60 ? 60 : intervalSec;
-  debugPrint('🔧 Интервал из настроек: $safeInterval сек');
+  final storedInterval = await SecureCredentials.read(
+    SecureCredentials.updateIntervalKey,
+  );
+  final intervalSec =
+      int.tryParse(storedInterval ?? '') ?? 60;
+  final safeInterval = intervalSec.clamp(1, 300).toInt();
+
+  await ForegroundServiceManager.init(
+    intervalMs: safeInterval * 1000,
+  );
 
   // Инициализируем сервис с интервалом
   await ForegroundServiceManager.init(intervalMs: safeInterval * 1000);
